@@ -24,9 +24,12 @@
 <meta name="twitter:description" content="Cubic feet, pcf and the NMFC 13-subprovision freight class, with a printable BOL density worksheet.">
 <meta name="twitter:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1E3A'/%3E%3Cpath d='M12 26h24v14H12zM36 31h8l8 6v3H36z' fill='none' stroke='%2320C7B8' stroke-width='3.4' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3Ccircle cx='46' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=1">
-<link rel="stylesheet" href="freight.css?v=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="freight.css?v=2">
 
 <script type="application/ld+json">
 {
@@ -190,6 +193,7 @@
             <p class="class-note" id="res-band">Add a handling unit to see its density and freight class.</p>
           </div>
           <div class="metrics" id="res-metrics"></div>
+          <div class="gauge" id="res-gauge" hidden></div>
           <p class="next-band" id="res-next" hidden></p>
           <div class="table-wrap" id="res-lines-wrap" hidden>
             <table class="mini-table">
@@ -223,6 +227,41 @@
           rebuilding the numbers. It is a worksheet, not a bill of lading.
         </p>
       </section>
+    </div>
+  </section>
+
+  <section class="wrap" id="explorer" style="padding-bottom:clamp(26px,4vw,48px)">
+    <div class="card explore-card" data-explorer>
+      <div class="ex-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:6px">Interactive scale</p>
+          <h2>The 13 bands, Class 400 to Class 50</h2>
+          <p>Drag across the bar, or tab to it and use the arrow keys, to see the published wording, the class and the freight that lands in each band — then flip to what the July 2025 docket changed.</p>
+        </div>
+        <div class="ex-toggle" role="group" aria-label="Scale version">
+          <button type="button" data-era="now" aria-pressed="true">Since 19 Jul 2025</button>
+          <button type="button" data-era="before" aria-pressed="false">Before the docket</button>
+        </div>
+      </div>
+      <div class="ex-stage">
+        <div class="ex-bar" data-ex-bar></div>
+        <input class="ex-range" type="range" min="1" max="13" step="1" value="9" data-ex-range aria-label="Density band on the 13-band freight class scale">
+      </div>
+      <div class="ex-axis" data-ex-axis></div>
+      <p class="ex-moved-note">The underlined bands are the three that moved when Docket 2025-1 took effect</p>
+      <div class="ex-panel">
+        <div class="ex-class">
+          <span data-ex-class-label>Freight class</span>
+          <b data-ex-class>70</b>
+          <small data-ex-sub>Sub 9 of 13</small>
+        </div>
+        <div class="ex-detail">
+          <p data-ex-wording><b>15 but less than 22.5 lb/ft³</b></p>
+          <p data-ex-typical>Typical freight for this band: <b>machined parts, small appliances</b></p>
+          <p class="ex-era" data-ex-era>Unchanged by Docket 2025-1 — the bands below 30 pcf did not move.</p>
+        </div>
+      </div>
+      <p class="ex-hint">Bands include their lower figure and exclude their upper one: 15.00 pcf is Class 70, 14.99 pcf is Class 85. <a href="density-table/">Open the printable chart</a>.</p>
     </div>
   </section>
 
@@ -387,7 +426,8 @@
   </div>
 </footer>
 
+<script src="site.js?v=1"></script>
 <script src="core.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

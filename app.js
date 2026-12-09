@@ -20,6 +20,8 @@
   var LINES = document.getElementById('res-lines');
   var LINES_WRAP = document.getElementById('res-lines-wrap');
   var STATUS = document.getElementById('calc-status');
+  var GAUGE = document.getElementById('res-gauge');
+  var lastClass = '';
   var BOL = document.getElementById('bol-preview');
   var SHEET = document.getElementById('print-sheet');
   var dateStamp = new Date();
@@ -157,11 +159,23 @@
       BADGE.classList.remove('is-empty');
       CLS.textContent = t.band.cls;
       BAND.innerHTML = '<b>Class ' + t.band.cls + '</b> for the whole shipment · Sub ' + t.band.sub + ' (' + t.band.wording + ' lb/ft³)';
+      if (lastClass !== t.band.cls) {
+        lastClass = t.band.cls;
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          BADGE.classList.remove('is-pop');
+          void BADGE.offsetWidth;
+          BADGE.classList.add('is-pop');
+        }
+      }
     } else {
       BADGE.classList.add('is-empty');
       CLS.textContent = '—';
       BAND.textContent = t.count ? 'Add the missing dimensions or weight.' : 'Add a handling unit to see its density and freight class.';
+      lastClass = '';
     }
+
+    /* where the shipment sits on the 13-band scale */
+    if (window.FCL && window.FCL.gauge) window.FCL.gauge(GAUGE, t.pcf, t.band);
 
     /* metrics */
     var cuft = t.cuft || null;

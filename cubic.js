@@ -15,6 +15,7 @@
   var QTY = document.getElementById('cf-qty');
   var WT = document.getElementById('cf-wt');
   var RESULTS = document.getElementById('cf-results');
+  var GAUGE = document.getElementById('cf-gauge');
   var LINK = document.getElementById('cf-send');
   var UNIT_LABELS = document.querySelectorAll('[data-dim-unit]');
   var WT_LABELS = document.querySelectorAll('[data-wt-unit]');
@@ -59,6 +60,7 @@
       RESULTS.innerHTML = '<p class="help" style="margin:0">Enter length, width and height to see the volume.</p>';
       LINK.setAttribute('href', '../');
       LINK.classList.add('is-disabled');
+      if (window.FCL && window.FCL.gauge) window.FCL.gauge(GAUGE, null, null);
       return;
     }
     var total = cuft * qty;
@@ -74,6 +76,7 @@
     }
     if (qty > 1 && lb) html += metric('Total weight', C.fmtInt(lb * qty) + ' lb', C.fmtInt(C.toKilograms(lb * qty)) + ' kg');
     RESULTS.innerHTML = html;
+    if (window.FCL && window.FCL.gauge) window.FCL.gauge(GAUGE, pcf, band);
 
     var q = '?l=' + encodeURIComponent(L.value) + '&w=' + encodeURIComponent(W.value) + '&h=' + encodeURIComponent(H.value) +
       '&qty=' + encodeURIComponent(qty) + '&u=' + (state.units === 'metric' ? 'cm' : 'in') + (wt ? '&wt=' + encodeURIComponent(WT.value) + '&wu=' + unitWt : '');

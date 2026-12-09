@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Freight Class Lab">
+  <title>Freight Class Lab</title>
+  <rect width="64" height="64" rx="14" fill="#0B1E3A"/>
+  <path d="M3 22h58" stroke="#16345C" stroke-width="1" opacity=".7"/>
+  <g>
+    <rect x="11" y="25" width="24" height="14" rx="1.6" fill="#20C7B8"/>
+    <path d="M35 30.5h7.4l6.4 5.1V39H35z" fill="#35DACB"/>
+    <rect x="37" y="32" width="4.6" height="3.4" rx=".8" fill="#0B1E3A" opacity=".75"/>
+    <circle cx="19.5" cy="42.5" r="4" fill="#0B1E3A"/>
+    <circle cx="19.5" cy="42.5" r="1.7" fill="#7FE9DE"/>
+    <circle cx="42.5" cy="42.5" r="4" fill="#0B1E3A"/>
+    <circle cx="42.5" cy="42.5" r="1.7" fill="#7FE9DE"/>
+  </g>
+  <g fill="#7FE9DE" opacity=".55">
+    <rect x="11" y="15" width="4" height="5" rx=".8"/>
+    <rect x="16.4" y="13" width="4" height="7" rx=".8"/>
+    <rect x="21.8" y="11" width="4" height="9" rx=".8"/>
+  </g>
+</svg>

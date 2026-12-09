@@ -31,8 +31,11 @@ index.html              calculator markup, JSON-LD (SoftwareApplication, FAQPage
 app.js                  calculator UI: rows, totals, unit conversion, BOL preview, print sheet, localStorage
 core.js                 pure maths: scale table, classify(), conversions, next-band (no DOM; UMD)
 cubic.js                cubic feet page logic
-styles.css              design system shared with the sibling tool site (navy #0B1E3A / teal #20C7B8)
-freight.css             calculator, class badge, BOL table, print stylesheet
+styles.css              design system: 4-layer tokens, aurora/grid/grain texture, cards, buttons, motion
+freight.css             calculator, density gauge, 13-band explorer, BOL table, 404, print stylesheet
+site.js                 interaction layer: live gauge, band explorer, spotlight, scroll reveal, glass header
+DESIGN.md               the design system in prose — tokens, components, motion, data rules, budget
+favicon.svg/-32/-192, apple-touch-icon.png   brand mark in every slot browsers ask for
 density-table/          chart page
 cubic-feet-calculator/  volume page
 guides/                 guide index and four articles
@@ -45,8 +48,11 @@ d46700ce11ce0d4b4340a05ca3128f4c.txt   IndexNow key (do not delete)
 
 - Everything is hand-written static HTML; there is no templating step. The header nav and footer are
   duplicated per page — change them together (six nav links, same order, `../` prefixes in subfolders).
-- Bump `?v=` on `styles.css`, `freight.css`, `core.js`, `app.js`, `cubic.js` when changing those files:
-  GitHub Pages serves HTML/assets with `max-age=600`.
+- Bump `?v=` on `styles.css`, `freight.css`, `core.js`, `app.js`, `cubic.js`, `site.js` when changing those
+  files: GitHub Pages serves HTML/assets with `max-age=600`. `styles.css` and `freight.css` are at `?v=2`
+  since the v11 design system; the scripts carry their own versions.
+- Read `DESIGN.md` before adding a component. New colours, radii and shadows come from the tokens there;
+  the gauge and the explorer read their bands from `LTLCore.SCALE`, so the scale is defined once.
 - If the density scale changes, edit `SCALE` in `core.js` **and** `SCALE_VERSION`, the chart in
   `density-table/index.html`, and the tables in the guides, then re-ping IndexNow.
 - The print stylesheet is scoped: `body.print-calc` prints only `#print-sheet`; every other page prints
@@ -65,7 +71,9 @@ python3 -m http.server 8080
 
 `../tests/test_ltl.py` runs the boundary table (0.999 → 400 … 50.00 → 50), the conversion factors, the
 calculator UI in a headless browser at 360/390/768/1366 px, console errors, and horizontal overflow.
-It expects a local server on port 8080.
+It starts its own server on 127.0.0.1:8099, so it can be run straight from the workspace:
+`python3 work/tests/test_ltl.py`. On this machine Chromium needs the extracted libs:
+`LD_LIBRARY_PATH=/workspace/tmp/libs/usr/lib/x86_64-linux-gnu python3 work/tests/test_ltl.py`.
 
 ---
 

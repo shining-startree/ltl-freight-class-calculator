@@ -1,27 +1,97 @@
 /* ============================================================
-   AI Search & JSON-LD Schema Generator — Starlight SEO Lab
-   Palette: navy #0B1E3A · teal #20C7B8 (see fiverr-images)
+   Freight Class Lab — design system v11 (see DESIGN.md)
+   Palette: navy #0B1E3A · teal #20C7B8
+   4-layer tokens: palette → semantic roles → type scale → shape scale
+   → elevation. Components read only the semantic layers.
+   Token architecture and texture language follow the public DESIGN.md
+   write-ups in VoltAgent/awesome-design-md (MIT): Stripe's gradient
+   restraint, Linear's dark surfaces, Vercel's type discipline. No brand
+   marks, logos or names of those companies appear here.
    ============================================================ */
 
 :root {
+  color-scheme: dark;
+
+  /* L0 · raw palette */
+  --navy-950: #040E1C;
   --navy-900: #061122;
   --navy-800: #0B1E3A;
   --navy-700: #102A4C;
   --navy-600: #16345C;
-  --teal: #20C7B8;
-  --teal-dim: #159B90;
-  --teal-soft: rgba(32, 199, 184, 0.12);
-  --ink: #E8F0F8;
-  --ink-2: #C3D3E4;
-  --muted: #93A9C2;
-  --line: rgba(147, 169, 194, 0.20);
-  --line-strong: rgba(147, 169, 194, 0.34);
-  --warn: #F0B45E;
-  --bad: #F0776E;
-  --good: #3FD6A8;
-  --radius: 14px;
-  --radius-sm: 10px;
-  --shadow: 0 18px 44px rgba(2, 10, 22, 0.5);
+  --teal-300: #7FE9DE;
+  --teal-400: #35DACB;
+  --teal-500: #20C7B8;
+  --teal-600: #159B90;
+  --ink-100: #E8F0F8;
+  --ink-200: #C3D3E4;
+  --ink-300: #93A9C2;
+  --ink-400: #6C8098;
+  --amber-500: #F0B45E;
+  --red-500: #F0776E;
+  --green-500: #3FD6A8;
+
+  /* L1 · semantic roles */
+  --color-canvas: var(--navy-800);
+  --color-canvas-deep: var(--navy-900);
+  --color-surface: rgba(16, 42, 76, 0.92);
+  --color-surface-sunken: rgba(6, 17, 34, 0.72);
+  --color-surface-raised: rgba(16, 42, 76, 0.55);
+  --color-glass: rgba(6, 17, 34, 0.72);
+  --color-text: var(--ink-100);
+  --color-text-secondary: var(--ink-200);
+  --color-text-muted: var(--ink-300);
+  --color-accent: var(--teal-500);
+  --color-accent-hover: var(--teal-400);
+  --color-accent-soft: rgba(32, 199, 184, 0.12);
+  --color-accent-line: rgba(32, 199, 184, 0.42);
+  --color-border: rgba(147, 169, 194, 0.20);
+  --color-border-strong: rgba(147, 169, 194, 0.34);
+  --color-good: var(--green-500);
+  --color-warn: var(--amber-500);
+  --color-bad: var(--red-500);
+  --color-on-accent: #06262a;
+
+  /* L2 · type scale (6 steps) */
+  --type-xs: 0.76rem;
+  --type-sm: 0.86rem;
+  --type-md: 1rem;
+  --type-lg: 1.18rem;
+  --type-xl: clamp(1.32rem, 2.2vw, 1.7rem);
+  --type-2xl: clamp(2rem, 4.4vw, 3.05rem);
+  --tracking-display: -0.022em;
+  --tracking-caps: 0.08em;
+  --leading-body: 1.6;
+
+  /* L3 · shape scale (6 steps) */
+  --rad-xs: 4px;
+  --rad-sm: 6px;
+  --rad-md: 8px;
+  --rad-lg: 12px;
+  --rad-xl: 16px;
+  --rad-pill: 9999px;
+
+  /* L4 · elevation (5 steps) */
+  --elev-0: none;
+  --elev-1: 0 1px 2px rgba(2, 10, 22, 0.40);
+  --elev-2: 0 6px 16px rgba(2, 10, 22, 0.38);
+  --elev-3: 0 18px 44px rgba(2, 10, 22, 0.50);
+  --elev-4: 0 30px 70px rgba(2, 10, 22, 0.62);
+
+  /* legacy aliases — every older rule keeps working */
+  --teal: var(--color-accent);
+  --teal-dim: var(--teal-600);
+  --teal-soft: var(--color-accent-soft);
+  --ink: var(--color-text);
+  --ink-2: var(--color-text-secondary);
+  --muted: var(--color-text-muted);
+  --line: var(--color-border);
+  --line-strong: var(--color-border-strong);
+  --warn: var(--color-warn);
+  --bad: var(--color-bad);
+  --good: var(--color-good);
+  --radius: var(--rad-xl);
+  --radius-sm: var(--rad-lg);
+  --shadow: var(--elev-3);
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --sans: "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, "Liberation Sans", ui-sans-serif, system-ui, "Noto Sans", sans-serif;
 }
@@ -40,14 +110,48 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
+}
+
+/* L1 · texture: two slow aurora fields, a 24px grid and a print-like grain.
+   Only transform animates (composited: no layout, no text repaint). */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {
+  inset: -18%;
+  background:
+    radial-gradient(closest-side at 26% 30%, rgba(32, 199, 184, 0.20), transparent 100%) 0 0 / 62% 62% no-repeat,
+    radial-gradient(closest-side at 76% 68%, rgba(32, 199, 184, 0.13), transparent 100%) 0 0 / 54% 54% no-repeat;
+  animation: aurora-drift 64s ease-in-out infinite alternate;
+  will-change: transform;
+}
+body::after {
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(147, 169, 194, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 169, 194, 0.055) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  background-size: 24px 24px, 24px 24px, 160px 160px;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 8%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 8%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+  opacity: 0.5;
+}
+@keyframes aurora-drift {
+  0%   { transform: translate3d(-2%, -1%, 0) scale(1); }
+  50%  { transform: translate3d(2%, 1.5%, 0) scale(1.06); }
+  100% { transform: translate3d(-1%, 2%, 0) scale(1.02); }
 }
 
 .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
 
 h1, h2, h3, h4 { line-height: 1.22; margin: 0 0 0.5em; letter-spacing: -0.01em; }
-h1 { font-size: clamp(2rem, 4.4vw, 3.05rem); font-weight: 800; }
+h1 { font-size: var(--type-2xl); font-weight: 800; letter-spacing: var(--tracking-display); }
 h2 { font-size: clamp(1.32rem, 2.2vw, 1.7rem); font-weight: 750; }
 h3 { font-size: 1.06rem; font-weight: 700; }
 h4 { font-size: 0.95rem; font-weight: 700; color: var(--ink); }
@@ -73,9 +177,16 @@ code { font-family: var(--mono); font-size: 0.92em; }
 /* ---------------------------------------------------------- header */
 .site-header {
   border-bottom: 1px solid var(--line);
-  background: rgba(6, 17, 34, 0.93);
-  backdrop-filter: blur(10px);
-  position: sticky; top: 0; z-index: 20;
+  background: var(--color-glass);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  position: sticky; top: 0; z-index: 30;
+  transition: box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+}
+.site-header.is-scrolled {
+  background: rgba(5, 14, 29, 0.86);
+  border-bottom-color: var(--color-border-strong);
+  box-shadow: 0 12px 30px rgba(2, 10, 22, 0.45);
 }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between;
@@ -715,3 +826,131 @@ textarea.code-input { min-height: 240px; line-height: 1.6; }
 
 .file-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.77rem; color: var(--muted); }
 .file-meta b { color: var(--ink-2); font-weight: 600; }
+
+/* ============================================================
+   v11 · design-system layer
+   Additive only: tokens and components above stay as they are.
+   Every animation is transform/opacity and is switched off under
+   prefers-reduced-motion at the end of this block.
+   ============================================================ */
+
+/* ---------------------------------------------------------- surfaces */
+.card,
+.mini-card,
+.faq-item,
+.hub-card,
+.aside-card {
+  box-shadow: var(--elev-2);
+}
+.card {
+  background:
+    linear-gradient(180deg, rgba(16, 42, 76, 0.94), rgba(11, 30, 58, 0.92)),
+    radial-gradient(120% 80% at 100% 0%, rgba(32, 199, 184, 0.10), transparent 60%);
+  position: relative;
+}
+/* a hairline of light along the top edge — the "lit" side of the surface */
+.card::before,
+.mini-card::before,
+.hub-card::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, rgba(32, 199, 184, 0.42), transparent);
+  opacity: 0.65;
+  pointer-events: none;
+}
+.mini-card,
+.hub-card,
+.aside-card { position: relative; }
+.hub-card:hover { box-shadow: var(--elev-3); }
+.mini-card { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.mini-card:hover { border-color: var(--color-accent-line); box-shadow: var(--elev-3); }
+
+/* ---------------------------------------------------------- eyebrow + section rule */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 9px;
+}
+.eyebrow::before {
+  content: ""; width: 22px; height: 1px; flex: none;
+  background: linear-gradient(90deg, transparent, var(--teal));
+}
+
+/* ---------------------------------------------------------- buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal-400), var(--teal-500) 55%, var(--teal-600));
+  box-shadow: 0 6px 18px rgba(32, 199, 184, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  position: relative; overflow: hidden;
+}
+.btn-primary:hover { background: linear-gradient(135deg, #5FE6DA, var(--teal-400) 55%, var(--teal-500)); box-shadow: 0 10px 26px rgba(32, 199, 184, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.34); }
+.btn:focus-visible { outline: 2px solid var(--teal-300); outline-offset: 2px; }
+
+/* ---------------------------------------------------------- hero entrance */
+@keyframes rise-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+.hero .eyebrow,
+.hero h1,
+.hero .lede,
+.hero .chips,
+.article-hero .eyebrow,
+.article-hero h1,
+.article-hero .lede,
+.article-hero .article-meta {
+  animation: rise-in 0.62s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.hero .eyebrow, .article-hero .eyebrow { animation-delay: 0.02s; }
+.hero h1, .article-hero h1 { animation-delay: 0.08s; }
+.hero .lede, .article-hero .lede { animation-delay: 0.15s; }
+.hero .chips, .article-hero .article-meta { animation-delay: 0.22s; }
+
+/* ---------------------------------------------------------- cursor spotlight */
+.spotlight { position: relative; }
+.spotlight::after {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%),
+              rgba(32, 199, 184, 0.13), rgba(32, 199, 184, 0.035) 42%, transparent 66%);
+}
+.spotlight:hover::after,
+.spotlight:focus-within::after { opacity: 1; }
+
+/* ---------------------------------------------------------- scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+  will-change: opacity, transform;
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------------------------------------------------------- class badge pulse */
+@keyframes badge-pop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+.class-badge.is-pop b { animation: badge-pop 0.42s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .hero .eyebrow, .hero h1, .hero .lede, .hero .chips,
+  .article-hero .eyebrow, .article-hero h1, .article-hero .lede, .article-hero .article-meta {
+    animation: none;
+  }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .class-badge.is-pop b { animation: none; }
+}
+
+@media print {
+  body::before, body::after { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .hero .eyebrow, .hero h1, .hero .lede, .hero .chips,
+  .article-hero .eyebrow, .article-hero h1, .article-hero .lede, .article-hero .article-meta {
+    animation: none !important;
+  }
+}

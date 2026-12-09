@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found — Freight Class Lab</title>
-<meta name="description" content="That page is not on the manifest. Links to the freight class calculator, the density table, the cubic feet calculator and the guides.">
+<meta name="description" content="That page is not on the manifest. Links to the freight class calculator, the density chart, the cubic feet calculator and the four guides.">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#0B1E3A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1E3A'/%3E%3Cpath d='M12 26h24v14H12zM36 31h8l8 6v3H36z' fill='none' stroke='%2320C7B8' stroke-width='3.4' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=1">
-<link rel="stylesheet" href="freight.css?v=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="freight.css?v=2">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the links</a>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="./">
@@ -32,28 +36,83 @@
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </nav>
+      <span class="pill">Free · no signup</span>
     </div>
   </div>
 </header>
-<main>
-  <section class="article-hero">
-    <div class="wrap">
-      <p class="eyebrow">404</p>
-      <h1>That page is not on the manifest</h1>
-      <p class="lede">The link is broken or the page has moved. Everything the site has is one click away.</p>
-      <ul class="chips" role="list" style="margin-top:18px">
-        <li><a href="./">Freight class calculator</a></li>
-        <li><a href="density-table/">13-step density table</a></li>
-        <li><a href="cubic-feet-calculator/">Cubic feet calculator</a></li>
-        <li><a href="guides/">Guides</a></li>
-      </ul>
+
+<main id="main">
+  <section class="error-page">
+    <div class="wrap error-grid">
+      <div>
+        <p class="eyebrow">Off the manifest</p>
+        <p class="error-code" aria-hidden="true">404</p>
+        <h1 class="error-title">That page is not on the manifest</h1>
+        <p class="lede">
+          The link is broken or the page has moved. Nothing on this site is more than one click away, and
+          everything below is free and needs no signup.
+        </p>
+        <div class="error-links">
+          <a class="btn btn-primary" href="./">Open the calculator</a>
+          <a class="btn btn-ghost" href="density-table/">Density chart</a>
+        </div>
+        <ul class="error-list">
+          <li><a href="density-table/">The 13-band density chart</a></li>
+          <li><a href="cubic-feet-calculator/">Cubic feet calculator</a></li>
+          <li><a href="guides/nmfc-13-step-density-scale.html">The 13-step scale, band by band</a></li>
+          <li><a href="guides/measure-pallet-dimensions.html">How to measure a pallet</a></li>
+          <li><a href="guides/reweigh-and-reclass-fees.html">Reweigh and reclass fees</a></li>
+          <li><a href="guides/freight-class-vs-nmfc-code.html">Class vs NMFC code</a></li>
+        </ul>
+      </div>
+      <div class="error-art">
+        <svg class="error-mark" viewBox="0 0 320 220" role="img" aria-label="A freight truck in front of the 13-band density scale">
+          <defs>
+            <linearGradient id="markTeal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#35DACB"/>
+              <stop offset="1" stop-color="#159B90"/>
+            </linearGradient>
+          </defs>
+          <g opacity=".9">
+            <rect x="36" y="34" width="16" height="20" rx="3" fill="#2A4A66"/>
+            <rect x="58" y="26" width="16" height="28" rx="3" fill="#2A4A66"/>
+            <rect x="80" y="18" width="16" height="36" rx="3" fill="#2A4A66"/>
+            <rect x="102" y="10" width="16" height="44" rx="3" fill="#2A4A66"/>
+            <rect x="124" y="2" width="16" height="52" rx="3" fill="#1F7F79"/>
+            <rect x="146" y="-6" width="16" height="60" rx="3" fill="#1F7F79"/>
+          </g>
+          <rect x="36" y="70" width="250" height="3" rx="1.5" fill="#3B5C79"/>
+          <ellipse cx="168" cy="203" rx="152" ry="11" fill="#04101F" opacity="0.6"/>
+          <rect x="60" y="92" width="150" height="86" rx="6" fill="url(#markTeal)"/>
+          <path d="M212 112h34l30 24v18h-64z" fill="#20C7B8"/>
+          <rect x="224" y="122" width="24" height="16" rx="3" fill="#07202E" opacity=".7"/>
+          <rect x="60" y="164" width="216" height="8" rx="4" fill="#0E2C3E" opacity=".6"/>
+          <circle cx="102" cy="184" r="17" fill="#061122" stroke="#7FE9DE" stroke-width="3"/>
+          <circle cx="102" cy="184" r="6" fill="#7FE9DE"/>
+          <circle cx="238" cy="184" r="17" fill="#061122" stroke="#7FE9DE" stroke-width="3"/>
+          <circle cx="238" cy="184" r="6" fill="#7FE9DE"/>
+        </svg>
+      </div>
     </div>
   </section>
 </main>
+
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p class="fine">Estimates only. NMFC® is a registered trademark of the National Motor Freight Traffic Association, Inc.; this site is not affiliated with or endorsed by NMFTA.</p>
+    <div>
+      <p><strong>Freight Class Lab</strong> — free LTL freight class and density tools.</p>
+      <p class="fine">Estimates only. NMFC® is a registered trademark of the National Motor Freight Traffic Association, Inc.; this site is not affiliated with or endorsed by NMFTA.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="density-table/">Density table</a>
+      <a href="cubic-feet-calculator/">Cubic feet</a>
+      <a href="guides/">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
   </div>
 </footer>
+<script src="site.js?v=1"></script>
 </body>
 </html>
