@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Measure a Pallet for Freight Class (With Overhang, Wrap and Pallet Height) | Freight Class Lab</title>
+<meta name="description" content="A repeatable way to measure a pallet for LTL freight class: where the tape goes, how pallet height and overhang change the cube, what to do with void fill and multiple SKUs, and how to record it on the BOL.">
+<link rel="canonical" href="https://shining-startree.github.io/ltl-freight-class-calculator/guides/measure-pallet-dimensions.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0B1E3A">
+<meta name="author" content="Freight Class Lab">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freight Class Lab">
+<meta property="og:title" content="How to measure a pallet for freight class">
+<meta property="og:description" content="Pallet height, overhang, wrap and void fill: how each one changes the cube, the density and sometimes the class.">
+<meta property="og:url" content="https://shining-startree.github.io/ltl-freight-class-calculator/guides/measure-pallet-dimensions.html">
+<meta property="og:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to measure a pallet for freight class">
+<meta name="twitter:description" content="Pallet height, overhang, wrap and void fill: how each one changes the cube and the class.">
+<meta name="twitter:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1E3A'/%3E%3Cpath d='M12 26h24v14H12zM36 31h8l8 6v3H36z' fill='none' stroke='%2320C7B8' stroke-width='3.4' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3Ccircle cx='46' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=1">
+<link rel="stylesheet" href="../freight.css?v=1">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to measure a pallet for freight class",
+  "description": "A repeatable measurement routine for LTL pallets: pallet height, overhang, stretch wrap, void fill, multiple SKUs on one pallet, and how to record dimensions on the BOL.",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "inLanguage": "en",
+  "author": { "@type": "Organization", "name": "Freight Class Lab", "url": "https://shining-startree.github.io/ltl-freight-class-calculator/about.html" },
+  "publisher": { "@type": "Organization", "name": "Freight Class Lab" },
+  "mainEntityOfPage": "https://shining-startree.github.io/ltl-freight-class-calculator/guides/measure-pallet-dimensions.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Freight Class Calculator", "item": "https://shining-startree.github.io/ltl-freight-class-calculator/" },
+    { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://shining-startree.github.io/ltl-freight-class-calculator/guides/" },
+    { "@type": "ListItem", "position": 3, "name": "How to measure a pallet", "item": "https://shining-startree.github.io/ltl-freight-class-calculator/guides/measure-pallet-dimensions.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the article</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="14" fill="#12294A"/>
+        <path d="M12 26h24v14H12zM36 31h8l8 6v3H36z" fill="none" stroke="#20C7B8" stroke-width="3.4" stroke-linejoin="round"/>
+        <circle cx="20" cy="44" r="3.4" fill="none" stroke="#20C7B8" stroke-width="3"/>
+        <circle cx="46" cy="44" r="3.4" fill="none" stroke="#20C7B8" stroke-width="3"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Freight Class Lab</strong>
+        <small>LTL class, density &amp; BOL tools</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <nav class="header-nav" aria-label="Tools and guides">
+        <a href="../">Calculator</a>
+        <a href="../density-table/">Density table</a>
+        <a href="../cubic-feet-calculator/">Cubic feet</a>
+        <a href="./" class="is-current" aria-current="page">Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <span class="pill">Free · no signup</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../">Calculator</a><span class="sep">/</span><a href="./">Guides</a><span class="sep">/</span><span class="here">Measuring a pallet</span>
+      </nav>
+      <p class="eyebrow">Guide · measurement</p>
+      <h1>How to measure a pallet for freight class</h1>
+      <p class="lede">
+        Four numbers decide the cube, and the cube decides the density. The little decisions — pallet deck,
+        overhang, stretch wrap, void fill — are where the difference between your class and the carrier's class
+        comes from.
+      </p>
+      <div class="article-meta"><span>Updated 9 December 2026</span><span class="dotsep"></span><span>8 min read</span></div>
+    </div>
+  </section>
+
+  <section class="layout-article wrap">
+    <article class="prose">
+      <div class="toc">
+        <strong>In this guide</strong>
+        <ol>
+          <li><a href="#numbers">The four numbers, and where the tape goes</a></li>
+          <li><a href="#pallet">Why pallet height and deck size count</a></li>
+          <li><a href="#overhang">Overhang: the cheapest mistake to fix</a></li>
+          <li><a href="#wrap">Wrap, banding and void fill</a></li>
+          <li><a href="#mixed">Several SKUs on one pallet</a></li>
+          <li><a href="#record">Recording it so it survives the dock</a></li>
+          <li><a href="#worked">A worked three-pallet shipment</a></li>
+        </ol>
+      </div>
+
+      <h2 id="numbers">The four numbers, and where the tape goes</h2>
+      <p>
+        Length, width and height, plus gross weight. Everything else is arithmetic. The three measurement
+        decisions that matter are what counts as the length, where the height starts, and how square the load
+        has to be before you are allowed to use the nominal pallet footprint.
+      </p>
+      <ul>
+        <li><strong>Length and width</strong> are the outside of the load, at its widest point, including anything that bulges or hangs. The longest side is length by convention; the order does not change the volume, so consistency matters more than which side you call length.</li>
+        <li><strong>Height</strong> runs from the floor to the highest point of the load, with the pallet under it. Not from the top of the deck, and not to the top of the flat surface if one carton stands proud.</li>
+        <li><strong>Weight</strong> is gross: product, cartons, void fill, banding, stretch wrap and pallet. If you only know the net product weight, add the packaging; a full-size 48 × 40 wooden pallet is typically 30–50 lb by itself.</li>
+      </ul>
+      <p>
+        Measure after the load is finished and strapped, not while it is being built. Loads settle, and a load
+        that measured 48 inches when it was stacked can measure 46 after a shift under its own weight — or 50 if
+        the top layer bulges once the wrap is applied. Whichever number the carrier's scale sees is the number
+        that counts, so measure what will be picked up.
+      </p>
+
+      <h2 id="pallet">Why pallet height and deck size count</h2>
+      <p>
+        A standard GMA-style 48 × 40 pallet adds about 5.5 inches of height and roughly 30–50 lb. On a
+        48 × 40 × 48 load that is more than 10% of the cube and about 8% of the weight, and the two roughly
+        cancel — but only because the pallet is light for its volume. A heavier hardwood pallet or a
+        double-deck setup does not cancel, and the density falls.
+      </p>
+      <p>
+        Deck size matters just as much. Measuring the carton stack and not the pallet under it understates both
+        dimensions: a 44 × 36 stack on a 48 × 40 pallet occupies 48 × 40 of trailer floor, and the carrier will
+        measure the pallet. The gap between the stack and the deck edge is cube you are paying for either way;
+        the only question is whether it appears on your BOL before the freight moves or on a reclass bill after.
+      </p>
+      <p>
+        The same arithmetic explains why an inch is not trivial. One inch of height on a 48 × 40 footprint is
+        1,920 in³, or 1.11 ft³. On a 53.33 ft³ pallet that is a 2.1% change in cube, and just over 2% in density
+        the other way. At the 15 pcf boundary, 2% is the whole difference between Class 85 and Class 70.
+      </p>
+
+      <h2 id="overhang">Overhang: the cheapest mistake to fix</h2>
+      <p>
+        Cartons that hang past the deck look harmless and measure expensively. Two inches of overhang on each
+        side of a 40-inch width turns a 48 × 40 footprint into 48 × 44 — 10% more cube for the same weight, and
+        a 10% drop in density. On a load sitting at 15.5 pcf, that is enough to drop it from Class 70 to
+        Class 85.
+      </p>
+      <p>
+        Overhang also carries a handling problem: freight that cannot be stacked flush is harder to load, and
+        some NMFC items explicitly require that articles not overhang the pallet. Fixing it is a packing
+        decision, not a measurement decision — rebuild the load to the deck, or use the next pallet size up and
+        accept the larger cube honestly.
+      </p>
+
+      <h2 id="wrap">Wrap, banding and void fill</h2>
+      <p>
+        Stretch wrap adds a fraction of an inch on each side, which is worth including when you are near a
+        boundary and worth ignoring when you are not. What cannot be ignored is void fill. A pallet of boxed
+        goods with a top layer of air pillows to protect the corners is legitimately a taller, lower-density
+        load, and the crown of the wrap over the stack is part of its height.
+      </p>
+      <p>
+        The one thing not to do is “measure the product”: the cartons matter, the wrap matters, the pallet
+        matters, and the air in between matters. Density is a property of the handling unit, not of the goods
+        inside it.
+      </p>
+
+      <h2 id="mixed">Several SKUs on one pallet</h2>
+      <p>
+        A mixed pallet is one handling unit for measurement purposes: one cube, one weight, one density. That is
+        the right approach when the goods will be classified under one item. When they will not — different
+        commodities, different NMFC items — the BOL has to list each article separately, and the practical way
+        to do that is to keep each commodity on its own pallet where possible.
+      </p>
+      <p>
+        Item 640, as amended in Docket 2026-2 for 12 December 2026, puts it directly: when a shipment contains
+        articles of two or more classes, the BOL must specify each article separately, and each handling unit is
+        classified on the 13-subprovision scale. Where the shipper has given weight and dimensions for each
+        handling unit on the original BOL, those figures are used to calculate density pending the carrier's
+        verification; where the information is not accurate, the carrier may fall back to the shipment's total
+        weight and overall cube. Every line you document is a line the carrier does not have to reconstruct.
+      </p>
+
+      <h2 id="record">Recording it so it survives the dock</h2>
+      <p>
+        Write the dimensions on the BOL in inches, in the same order every time, with the weight: “3 PLT
+        48×40×52 / 620 lbs”. Attach or keep the measurement worksheet with the shipping papers. If your WMS
+        produces the BOL, make sure the pallet dimensions it prints are the measured ones and not the SKU's
+        nominal carton dimensions.
+      </p>
+      <p>
+        Photograph each pallet next to a tape measure if the shipment is large or repetitive. A photo is the
+        only evidence that survives a reclass dispute without a return trip to the dock, and it takes ten
+        seconds per pallet on a phone. The minimal set: one shot square to the long side with the height visible,
+        one shot of the pallet under the load, one of the BOL next to the pallet label.
+      </p>
+
+      <h2 id="worked">A worked three-pallet shipment</h2>
+      <p>
+        Three pallets, measured as they will ship, with the pallet included:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Unit</th><th>Cube</th><th>Weight</th><th>Density</th><th>Class</th></tr></thead>
+          <tbody>
+            <tr><td>48 × 40 × 52 in</td><td>57.78 ft³</td><td>620 lb</td><td>10.73 pcf</td><td>92.5</td></tr>
+            <tr><td>48 × 40 × 44 in</td><td>48.89 ft³</td><td>480 lb</td><td>9.82 pcf</td><td>100</td></tr>
+            <tr><td>60 × 48 × 70 in</td><td>116.67 ft³</td><td>1,100 lb</td><td>9.43 pcf</td><td>100</td></tr>
+            <tr><td><strong>Shipment</strong></td><td><strong>223.33 ft³</strong></td><td><strong>2,200 lb</strong></td><td><strong>9.85 pcf</strong></td><td><strong>100</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Three different pallets, two classes, one shipment. This is why a single “shipment density” figure is
+        useful for sanity-checking but not for rating: the carrier rates each line on its own class, and the
+        shipment total is what a reweigh department will compare against if it decides to treat the whole load
+        as one unit. If the carrier measures the first pallet at 50 inches instead of 52, its density rises to
+        11.16 pcf and its class stays 92.5 — no harm. If it measures the third at 118 ft³, its density drops to
+        9.32 and the class stays 100. The expensive cases are the ones that cross a band, and they are exactly
+        the ones a worksheet settles quickly.
+      </p>
+      <p class="note">
+        Measure, calculate, and keep the sheet. The <a href="../">freight class calculator</a> prints a dated
+        worksheet with every handling unit, its dimensions, density and class, which is the document a reweigh
+        or reclass question asks for.
+      </p>
+    </article>
+
+    <aside class="article-aside">
+      <div class="aside-card">
+        <h3>Do the numbers</h3>
+        <p>Enter the measured dimensions and weight and print the worksheet.</p>
+        <a class="btn btn-primary" href="../">Freight class calculator</a>
+      </div>
+      <div class="aside-card">
+        <h3>Just the volume</h3>
+        <p>Cubic feet and cubic metres from dimensions, with density if you add a weight.</p>
+        <a class="btn btn-ghost" href="../cubic-feet-calculator/">Cubic feet calculator</a>
+      </div>
+      <div class="aside-card">
+        <h3>Next in this series</h3>
+        <ul>
+          <li><a href="nmfc-13-step-density-scale.html">The 13-step density scale</a></li>
+          <li><a href="reweigh-and-reclass-fees.html">Reweigh and reclass fees</a></li>
+          <li><a href="freight-class-vs-nmfc-code.html">Class vs NMFC code</a></li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Freight Class Lab</strong> — free LTL freight class and density tools.</p>
+      <p class="fine">Estimates only. The class that applies is the one in the NMFC item for your commodity. NMFC® is a registered trademark of the National Motor Freight Traffic Association, Inc.; this site is not affiliated with or endorsed by NMFTA.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../density-table/">Density table</a>
+      <a href="../cubic-feet-calculator/">Cubic feet</a>
+      <a href="./">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight Class Calculator — Density to NMFC Class (13-Step Scale) | Freight Class Lab</title>
+<meta name="description" content="Free LTL freight class calculator: enter pallet or carton dimensions and weight, get cubic feet, density (pcf) and the NMFC 13-subprovision class (50–400), then print a BOL density worksheet. Runs in your browser.">
+<link rel="canonical" href="https://shining-startree.github.io/ltl-freight-class-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0B1E3A">
+<meta name="author" content="Freight Class Lab">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freight Class Lab">
+<meta property="og:title" content="Freight Class Calculator — density to NMFC class">
+<meta property="og:description" content="Pallet dimensions and weight in, cubic feet, pcf and freight class out. Built on the 13-subprovision density scale effective 19 July 2025, with a printable BOL worksheet.">
+<meta property="og:url" content="https://shining-startree.github.io/ltl-freight-class-calculator/">
+<meta property="og:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Freight Class Lab — LTL freight class and density calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freight Class Calculator — density to NMFC class">
+<meta name="twitter:description" content="Cubic feet, pcf and the NMFC 13-subprovision freight class, with a printable BOL density worksheet.">
+<meta name="twitter:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1E3A'/%3E%3Cpath d='M12 26h24v14H12zM36 31h8l8 6v3H36z' fill='none' stroke='%2320C7B8' stroke-width='3.4' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3Ccircle cx='46' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="freight.css?v=1">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Freight Class & Density Calculator",
+  "url": "https://shining-startree.github.io/ltl-freight-class-calculator/",
+  "description": "A free browser-based LTL freight class calculator that turns handling unit dimensions and weights into cubic feet, density in pounds per cubic foot and a class on the NMFC 13-subprovision density scale, and prints a bill-of-lading density worksheet.",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Freight and logistics calculator",
+  "operatingSystem": "Any (runs in a web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Multiple handling units with dimensions, weight and quantity",
+    "Cubic feet and density in pounds per cubic foot per line and for the shipment",
+    "Freight class on the NMFC 13-subprovision density scale (Class 50 to 400)",
+    "Inch and centimetre, pound and kilogram input with live conversion",
+    "Printable density and freight class worksheet for the bill of lading",
+    "Runs entirely in the browser with no signup and no upload"
+  ],
+  "publisher": { "@type": "Organization", "name": "Freight Class Lab", "url": "https://shining-startree.github.io/ltl-freight-class-calculator/about.html" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate LTL freight class from density?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Measure each handling unit in inches, multiply length by width by height, and divide by 1,728 to get cubic feet. Divide the weight in pounds by that cube to get density in pounds per cubic foot, then read the density against the 13-subprovision scale, where 50 pcf or more is Class 50 and anything under 1 pcf is Class 400." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is 15.0 pcf Class 70 or Class 85?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Class 70. Every band includes its lower number and excludes its upper one, so 14.99 pcf is Class 85 and exactly 15.00 pcf is Class 70." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does this calculator never show Class 500?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because the density scale has 13 subprovisions and stops at Class 400 below 1 pcf. Class 500 exists in the NMFC and still appears on freight bills, but no density band produces it: it comes from the commodity's own NMFC item. Calculators that return 500 for very light freight are reading an older 18-row guidance table, which is not the classification scale." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does density alone decide my freight class?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Density decides the class only for items whose NMFC entry is written against the density scale, worded subject to Item 170 and having a density in pounds per cubic foot of. Handling, stowability and liability characteristics can put a commodity on a fixed class instead, and a carrier may reclassify on inspection." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should the weight include the pallet and packaging?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Density is gross weight divided by overall cube, so weigh the unit as it will be tendered with the pallet, banding, stretch wrap and void fill included, and measure the outside dimensions rather than the product inside." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I enter several pallets and cartons in one shipment?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add one handling unit per commodity line with its own dimensions, weight and quantity. Each line gets its own density-based class, and the shipment block shows the overall cube, weight and density across the complete lines." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator work in centimetres and kilograms?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Switch the unit control to metric and the fields convert in place. Every result is shown in both systems: cubic feet and cubic metres, pounds and kilograms, pcf and kilograms per cubic metre." }
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Freight Class Calculator", "item": "https://shining-startree.github.io/ltl-freight-class-calculator/" }
+  ]
+}
+</script>
+</head>
+<body class="print-calc">
+<a class="skip" href="#tool">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="14" fill="#12294A"/>
+        <path d="M12 26h24v14H12zM36 31h8l8 6v3H36z" fill="none" stroke="#20C7B8" stroke-width="3.4" stroke-linejoin="round"/>
+        <circle cx="20" cy="44" r="3.4" fill="none" stroke="#20C7B8" stroke-width="3"/>
+        <circle cx="46" cy="44" r="3.4" fill="none" stroke="#20C7B8" stroke-width="3"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Freight Class Lab</strong>
+        <small>LTL class, density &amp; BOL tools</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <nav class="header-nav" aria-label="Tools and guides">
+        <a href="./" class="is-current" aria-current="page">Calculator</a>
+        <a href="density-table/">Density table</a>
+        <a href="cubic-feet-calculator/">Cubic feet</a>
+        <a href="guides/">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <span class="pill">Free · no signup</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">LTL freight class · density · bill of lading</p>
+      <h1>Freight Class Calculator</h1>
+      <p class="lede">
+        Enter a pallet or carton's dimensions and weight and get the density in pounds per cubic foot
+        and the freight class on the NMFC 13-subprovision density scale that took effect on 19 July 2025.
+        Add every handling unit in the shipment, then print a density worksheet to keep with the BOL.
+      </p>
+      <ul class="chips" role="list">
+        <li>Multiple pallets &amp; cartons</li>
+        <li>ft³ and pcf</li>
+        <li>13-step class scale</li>
+        <li>in/cm · lb/kg</li>
+        <li>Print or save as PDF</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tool" id="tool">
+    <div class="wrap">
+      <div class="calc-bar">
+        <div class="unit-switch" role="group" aria-label="Measurement units">
+          <button type="button" data-units="imp" aria-pressed="true">Inches · pounds</button>
+          <button type="button" data-units="metric" aria-pressed="false">Centimetres · kilograms</button>
+        </div>
+        <div class="calc-bar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="example-btn">Load example</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clear-btn">Clear</button>
+        </div>
+      </div>
+
+      <div class="split split-calc">
+        <form class="card form" id="calc-form" novalidate autocomplete="off">
+          <div class="hu-list" id="hu-list"></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="add-unit">+ Add handling unit</button>
+          </div>
+          <p class="help">
+            Measure the outside of the unit as it will be tendered: pallet deck included, nothing overhanging.
+            Weight is gross weight, also including the pallet.
+          </p>
+        </form>
+
+        <div class="output-card card">
+          <div class="class-block">
+            <span class="class-badge is-empty" id="res-badge"><em>Freight class</em><b id="res-class">—</b></span>
+            <p class="class-note" id="res-band">Add a handling unit to see its density and freight class.</p>
+          </div>
+          <div class="metrics" id="res-metrics"></div>
+          <p class="next-band" id="res-next" hidden></p>
+          <div class="table-wrap" id="res-lines-wrap" hidden>
+            <table class="mini-table">
+              <thead>
+                <tr><th scope="col">Unit</th><th scope="col">Qty</th><th scope="col">ft³</th><th scope="col">lb</th><th scope="col">pcf</th><th scope="col">Class</th></tr>
+              </thead>
+              <tbody id="res-lines"></tbody>
+            </table>
+          </div>
+          <div class="output-actions">
+            <button type="button" class="btn btn-primary" id="print-btn">Print / save BOL sheet</button>
+            <button type="button" class="btn btn-ghost" id="copy-btn">Copy summary</button>
+          </div>
+          <p class="status" id="calc-status" role="status" aria-live="polite"></p>
+          <p class="help">
+            Estimated from density. The class that applies to your freight is the one in the NMFC item for that
+            commodity; see <a href="density-table/">the 13-step scale</a> and the limits below.
+          </p>
+        </div>
+      </div>
+
+      <section class="bol-card card">
+        <div class="bol-head">
+          <h2>BOL density worksheet</h2>
+          <span class="pill">Prints on one page</span>
+        </div>
+        <div id="bol-preview"><p class="bol-empty">Add a handling unit above and the density worksheet fills in here.</p></div>
+        <p class="help" style="margin-top:12px">
+          The printed sheet carries the date, each handling unit with its dimensions and density, the shipment
+          totals, the class, and the scale version — enough to answer a reweigh or reclass question without
+          rebuilding the numbers. It is a worksheet, not a bill of lading.
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <section class="explain">
+    <div class="wrap">
+      <h2>How the calculator gets from a pallet to a class</h2>
+      <p class="prose" style="max-width:78ch">
+        Freight class is a pricing band, not a measurement. Density is what most commodity items now use to
+        decide which band applies, and the arithmetic is short enough to check by hand.
+      </p>
+      <div class="cards3">
+        <div class="mini-card">
+          <h3>1. Cube in cubic feet</h3>
+          <p>Length × width × height in inches, divided by 1,728. A 48 × 40 × 45 in pallet is 86,400 in³, or 50.00 ft³. In centimetres, divide by 28,316.8 instead.</p>
+        </div>
+        <div class="mini-card">
+          <h3>2. Density in pcf</h3>
+          <p>Gross pounds ÷ cubic feet. The same pallet at 450 lb is 450 ÷ 50 = 9.00 lb/ft³. Metric users get the same figure as kg ÷ m³ × 0.06243.</p>
+        </div>
+        <div class="mini-card">
+          <h3>3. Density to class</h3>
+          <p>9.00 pcf falls in the band written “8 but less than 10”, which is Sub 6 and Class 100. Bands are half-open: the lower number belongs to the band, the upper one does not.</p>
+        </div>
+      </div>
+
+      <h2>What changed on 19 July 2025</h2>
+      <p>
+        NMFTA Docket 2025-1 replaced the assortment of density provisions scattered through the NMFC with one
+        standard 13-subprovision scale, and about two thousand commodity items were cancelled and folded into
+        density-based entries. The change is concentrated at the dense end: before the docket the scale ran on
+        11 subprovisions and anything at or above 30 pcf bottomed out at Class 60. Since July 2025 that range is
+        split into 30 to under 35 pcf (Class 60), 35 to under 50 pcf (Class 55) and 50 pcf or more (Class 50), so
+        heavy, compact freight can rate lower than it did before. The bands below 30 pcf did not move.
+      </p>
+      <p>
+        Older charts still circulate, and they are the reason two calculators can disagree about the same pallet.
+        The most common stale figures are Class 77.5 for 13.5–15 pcf, Class 110 for 7–8 pcf, Class 150 for
+        6–7 pcf, Class 200 for 4–5 pcf and Class 500 for freight under 1 pcf. None of those five classes is
+        produced by the current scale; a density-based entry that lands in those ranges now returns 85, 125, 125,
+        175 and 400 respectively. This calculator follows the current 13-subprovision table and never prints
+        an off-scale class.
+      </p>
+
+      <h2>Worked examples</h2>
+      <div class="table-wrap">
+        <table class="bol-table">
+          <caption class="help" style="text-align:left;padding:0 0 8px">Density-based class for common handling units on the current scale.</caption>
+          <thead>
+            <tr><th scope="col">Handling unit</th><th scope="col">Cube</th><th scope="col">Weight</th><th scope="col">Density</th><th scope="col">Class</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>48 × 40 × 45 in pallet</td><td>50.00 ft³</td><td>450 lb</td><td>9.00 pcf</td><td>100</td></tr>
+            <tr><td>Same pallet, loaded heavier</td><td>50.00 ft³</td><td>750 lb</td><td>15.00 pcf</td><td>70</td></tr>
+            <tr><td>48 × 40 × 60 in pallet</td><td>66.67 ft³</td><td>900 lb</td><td>13.50 pcf</td><td>85</td></tr>
+            <tr><td>Four 24 × 18 × 18 in cartons</td><td>18.00 ft³</td><td>380 lb</td><td>21.11 pcf</td><td>70</td></tr>
+            <tr><td>48 × 40 × 12 in skid of steel</td><td>13.33 ft³</td><td>2,050 lb</td><td>153.75 pcf</td><td>50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        The second row is the boundary worth remembering: 15.00 pcf exactly is Class 70, not 85. If your own
+        calculation lands a hair under 15, move a few pounds onto the pallet or re-measure before you quote.
+      </p>
+
+      <h2>What the class does not decide</h2>
+      <p>
+        Density is one of four transportation characteristics NMFTA weighs. Handling, stowability and liability
+        can keep a commodity on a fixed class, or on its own density bands with different break points, and a
+        small number of items are classed by greatest dimension as well. Freight of any kind agreements and
+        carrier pricing can also set their own scale. So the number here is the density-based estimate for a
+        shipment with no unusual handling, stowability or liability profile — the same caveat every
+        density-only calculator has, printed where you can see it.
+      </p>
+      <p>
+        For the class that will actually be billed, find the commodity's NMFC item in NMFTA ClassIT+, read the
+        subprovision for your density, and put that item number and class on the BOL. If the item is written
+        against the standard scale, this calculator's answer and ClassIT+'s should match to the decimal.
+      </p>
+
+      <h2>Sources</h2>
+      <ul class="prose" style="max-width:78ch">
+        <li>NMFTA, <cite>Notice of Disposition — Docket 2025-1</cite>, Disposition Bulletin 1371 (13-subprovision scale, effective 19 July 2025) — <a href="https://nmfta.org/wp-content/media/2025/03/Disposition-Bulletin-1371-1.pdf" rel="nofollow noopener" target="_blank">nmfta.org</a></li>
+        <li>NMFTA, <cite>Decoding Density: The Freight Factor You Can't Afford to Overlook</cite>, 19 June 2025 — <a href="https://nmfta.org/news/decoding-density-the-freight-factor-you-cant-afford-to-overlook/" rel="nofollow noopener" target="_blank">nmfta.org</a></li>
+        <li>FedEx Freight, <cite>Understanding the upcoming NMFC classification changes</cite> (13-tier density scale) — <a href="https://www.fedex.com/content/dam/fedex/us-united-states/freight/upload/NMFC_changes_5_2.pdf" rel="nofollow noopener" target="_blank">fedex.com (PDF)</a></li>
+        <li>Old Dominion, <cite>Rules Tariff 100-Q, Item 367 — Weighing and Inspection</cite> (density from weight and cube, reweigh and reclass fees)</li>
+        <li>Pitt Ohio, <cite>Rules Tariff 1004 — Determination of freight classes for rating purposes</cite> (NMFC Item 110 Section 8 density method) — <a href="https://pittohio.com/myPittOhio/RulesTariff/1014" rel="nofollow noopener" target="_blank">pittohio.com</a></li>
+      </ul>
+      <p class="note">
+        This site is independent. NMFC® and ClassIT+® are marks of the National Motor Freight Traffic
+        Association, Inc.; Freight Class Lab is not affiliated with or endorsed by NMFTA, and no carrier
+        endorses these results. Scale and effective date are stamped on every result and on the printed sheet
+        so a figure can always be traced to the table it came from.
+      </p>
+    </div>
+  </section>
+
+  <section class="explain" id="faq" style="background:transparent;border-top:0">
+    <div class="wrap">
+      <h2>Frequently asked</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do I calculate LTL freight class from density?</summary>
+          <p>Measure each handling unit in inches, multiply length by width by height, and divide by 1,728 to get cubic feet. Divide the weight in pounds by that cube to get density in pounds per cubic foot, then read the density against the 13-subprovision scale, where 50 pcf or more is Class 50 and anything under 1 pcf is Class 400.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is 15.0 pcf Class 70 or Class 85?</summary>
+          <p>Class 70. Every band includes its lower number and excludes its upper one, so 14.99 pcf is Class 85 and exactly 15.00 pcf is Class 70.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does this calculator never show Class 500?</summary>
+          <p>Because the density scale has 13 subprovisions and stops at Class 400 below 1 pcf. Class 500 exists in the NMFC and still appears on freight bills, but no density band produces it: it comes from the commodity's own NMFC item. Calculators that return 500 for very light freight are reading an older 18-row guidance table, which is not the classification scale.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does density alone decide my freight class?</summary>
+          <p>No. Density decides the class only for items whose NMFC entry is written against the density scale, worded “subject to Item 170 and having a density in pounds per cubic foot of”. Handling, stowability and liability characteristics can put a commodity on a fixed class instead, and a carrier may reclassify on inspection.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should the weight include the pallet and packaging?</summary>
+          <p>Yes. Density is gross weight divided by overall cube, so weigh the unit as it will be tendered with the pallet, banding, stretch wrap and void fill included, and measure the outside dimensions rather than the product inside.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I enter several pallets and cartons in one shipment?</summary>
+          <p>Yes. Add one handling unit per commodity line with its own dimensions, weight and quantity. Each line gets its own density-based class, and the shipment block shows the overall cube, weight and density across the complete lines.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does the calculator work in centimetres and kilograms?</summary>
+          <p>Yes. Switch the unit control to metric and the fields convert in place. Every result is shown in both systems: cubic feet and cubic metres, pounds and kilograms, pcf and kilograms per cubic metre.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-inner">
+        <div>
+          <h2>Check the chart before you quote</h2>
+          <p>The 13 bands, the class each one returns, and the five classes the scale never produces — on one printable page.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="density-table/">Open the density table</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="print-sheet"></div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Freight Class Lab</strong> — free LTL freight class and density tools.</p>
+      <p class="fine">Estimates only. The class that applies is the one in the NMFC item for your commodity. NMFC® is a registered trademark of the National Motor Freight Traffic Association, Inc.; this site is not affiliated with or endorsed by NMFTA.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="density-table/">Density table</a>
+      <a href="cubic-feet-calculator/">Cubic feet</a>
+      <a href="guides/">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="core.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

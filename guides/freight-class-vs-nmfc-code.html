@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight Class vs NMFC Code: What Each One Is and What Goes on the BOL | Freight Class Lab</title>
+<meta name="description" content="Freight class and NMFC code are different things that people use interchangeably. What each one is, how subprovisions fit, what a correct BOL line looks like, and the mistakes that trigger a reclass.">
+<link rel="canonical" href="https://shining-startree.github.io/ltl-freight-class-calculator/guides/freight-class-vs-nmfc-code.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0B1E3A">
+<meta name="author" content="Freight Class Lab">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Freight Class Lab">
+<meta property="og:title" content="Freight class vs NMFC code">
+<meta property="og:description" content="A class is a rating band. An NMFC item is a classification entry. Confusing them is what produces most reclass bills.">
+<meta property="og:url" content="https://shining-startree.github.io/ltl-freight-class-calculator/guides/freight-class-vs-nmfc-code.html">
+<meta property="og:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freight class vs NMFC code">
+<meta name="twitter:description" content="What each one is, how subprovisions fit, and what a correct BOL line looks like.">
+<meta name="twitter:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1E3A'/%3E%3Cpath d='M12 26h24v14H12zM36 31h8l8 6v3H36z' fill='none' stroke='%2320C7B8' stroke-width='3.4' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3Ccircle cx='46' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=1">
+<link rel="stylesheet" href="../freight.css?v=1">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Freight class vs NMFC code: what each one is and what goes on the BOL",
+  "description": "The difference between a freight class and an NMFC item number, how subprovisions work, what a complete BOL line looks like, and the description mistakes that trigger reclass bills.",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "inLanguage": "en",
+  "author": { "@type": "Organization", "name": "Freight Class Lab", "url": "https://shining-startree.github.io/ltl-freight-class-calculator/about.html" },
+  "publisher": { "@type": "Organization", "name": "Freight Class Lab" },
+  "mainEntityOfPage": "https://shining-startree.github.io/ltl-freight-class-calculator/guides/freight-class-vs-nmfc-code.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Freight Class Calculator", "item": "https://shining-startree.github.io/ltl-freight-class-calculator/" },
+    { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://shining-startree.github.io/ltl-freight-class-calculator/guides/" },
+    { "@type": "ListItem", "position": 3, "name": "Freight class vs NMFC code", "item": "https://shining-startree.github.io/ltl-freight-class-calculator/guides/freight-class-vs-nmfc-code.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the article</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="14" fill="#12294A"/>
+        <path d="M12 26h24v14H12zM36 31h8l8 6v3H36z" fill="none" stroke="#20C7B8" stroke-width="3.4" stroke-linejoin="round"/>
+        <circle cx="20" cy="44" r="3.4" fill="none" stroke="#20C7B8" stroke-width="3"/>
+        <circle cx="46" cy="44" r="3.4" fill="none" stroke="#20C7B8" stroke-width="3"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Freight Class Lab</strong>
+        <small>LTL class, density &amp; BOL tools</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <nav class="header-nav" aria-label="Tools and guides">
+        <a href="../">Calculator</a>
+        <a href="../density-table/">Density table</a>
+        <a href="../cubic-feet-calculator/">Cubic feet</a>
+        <a href="./" class="is-current" aria-current="page">Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <span class="pill">Free · no signup</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../">Calculator</a><span class="sep">/</span><a href="./">Guides</a><span class="sep">/</span><span class="here">Class vs NMFC code</span>
+      </nav>
+      <p class="eyebrow">Guide · the basics</p>
+      <h1>Freight class vs NMFC code</h1>
+      <p class="lede">
+        One is a rating band, the other is a catalogue entry. They are used as if they were synonyms, and that
+        habit is behind a large share of reclass bills — a class with no item, or an item with no subprovision,
+        leaves the carrier to fill in the gap.
+      </p>
+      <div class="article-meta"><span>Updated 9 December 2026</span><span class="dotsep"></span><span>6 min read</span></div>
+    </div>
+  </section>
+
+  <section class="layout-article wrap">
+    <article class="prose">
+      <h2>Two things, one number, endless confusion</h2>
+      <p>
+        <strong>Freight class</strong> is a number between 50 and 500. It is the band a rate table uses to price
+        a shipment, and it says only “this is roughly how expensive this freight is to carry per pound”. Nothing
+        in the class itself says what the freight is.
+      </p>
+      <p>
+        <strong>An NMFC item</strong> is an entry in the National Motor Freight Classification: a description,
+        an item number, and the provisions that decide which class applies. Item 47500 is ceramicware. Item
+        191730 is gear frames. The item may set a fixed class, or it may use a density scale, in which case the
+        class comes from your density and a subprovision number.
+      </p>
+      <p>
+        So the correct chain is: commodity → NMFC item → the item's provision → (density → subprovision) →
+        class. A class quoted without the item is a number with no reasoning behind it, and a carrier cannot
+        check it except by inspecting the freight.
+      </p>
+
+      <h2>What a complete BOL line looks like</h2>
+      <div class="callout">
+        <p><code>1 PLT · ceramicware, NOI, in boxes or crates · NMFC 47500 sub 6 · Class 100 · 48×40×45 in · 450 lb · 9.00 pcf</code></p>
+      </div>
+      <p>
+        Each element answers a question the carrier will otherwise ask at inspection: how many handling units,
+        what the goods are in the NMFC's own words, which item and subprovision apply, what class that
+        produces, how big each unit is, how heavy the shipment is, and what density that works out to. A BOL
+        that carries the description and class but not the item is the most common failure; a BOL that carries
+        everything but the subprovision is the second.
+      </p>
+      <p>
+        For a multi-article shipment, each commodity gets its own line, and each handling unit its own
+        dimensions. That is not a formatting preference: Item 640 directs that the BOL specify each article
+        separately when a shipment contains two or more classes, and that each handling unit be classified on
+        the 13-subprovision scale.
+      </p>
+
+      <h2>Where the subprovision comes from</h2>
+      <p>
+        Density-based items are published as a list of subprovisions, each a density range and a class. The
+        wording is the same everywhere: “subject to Item 170 and having a density in pounds per cubic foot of:
+        Sub 1 less than 1 … 400, Sub 2 1 but less than 2 … 300”, and so on to Sub 13 at 50 or more … 50.
+        A few items use their own break points — 5 and 10.5 pcf, for instance, on some vehicle parts — which is
+        exactly why an item number cannot be guessed from a density.
+      </p>
+      <p>
+        This is where <a href="../density-table/">the standard 13-band chart</a> applies: it is the scale used by
+        every amended item that adopted the standard, not a universal table that overrides an item's own
+        provisions. If the item's subprovisions differ from the standard 13, the item wins.
+      </p>
+
+      <h2>Common description mistakes</h2>
+      <ul>
+        <li><strong>Brand instead of commodity.</strong> “Acme model X” means nothing in the NMFC. Describe what it is: “furniture, NOI, in boxes” or “machinery, NOI”.</li>
+        <li><strong>Missing “NOI”.</strong> Not Otherwise Indexed entries catch goods that have no specific item. Leaving it out makes the description look like a specific item it is not.</li>
+        <li><strong>“Parts” alone.</strong> Parts of what, in what packaging? A crate of machined parts and a box of plastic trim are different entries.</li>
+        <li><strong>Packaging omitted.</strong> Many items distinguish “in boxes”, “in crates” and “loose”, with different classes.</li>
+        <li><strong>Class without item.</strong> The most expensive omission, because the carrier has to classify from scratch — and will use its own inspection.</li>
+        <li><strong>Stale class.</strong> A class copied from last year's BOL may be right and may not: items were amended in Docket 2025-1 (effective 19 July 2025) and again in later dockets.</li>
+      </ul>
+
+      <h2>How to look up an item</h2>
+      <ol>
+        <li>Write the commodity in the NMFC's style: material, use, packaging. “Hardware, boxed” not “door hardware kit”.</li>
+        <li>Search NMFTA ClassIT+ for that description. Read the item's notes before its class — notes change classes, packaging requirements and minimum densities.</li>
+        <li>Check for the Item 170 lead-in. If it is there, the item uses a density scale; if the scale is the standard 13, a density calculation gives the class directly.</li>
+        <li>Check for the HS&amp;L symbol. Handling, stowability or liability characteristics mean density is not the deciding factor and the item's own class applies.</li>
+        <li>Record item, subprovision and class on the BOL, and keep the density worksheet with the shipping papers.</li>
+      </ol>
+
+      <h2>Why the distinction pays</h2>
+      <p>
+        A shipper who quotes “Class 100” invites a reclass, because there is nothing to check. A shipper who
+        quotes “NMFC 47500 sub 6, Class 100, 9.00 pcf, 48×40×45 in” has stated the item, the provision and the
+        measurement, and a carrier that wants to change it must show which of those three is wrong. In practice
+        that is the difference between a fee and no fee — and on density-rated freight, between a rerate of zero
+        and a rerate of one class.
+      </p>
+      <p class="note">
+        Calculate the density and the class with <a href="../">the freight class calculator</a>, then add the
+        item and subprovision from ClassIT+. NMFC® and ClassIT+® are marks of the National Motor Freight Traffic
+        Association, Inc.; this site is independent and not affiliated with NMFTA.
+      </p>
+    </article>
+
+    <aside class="article-aside">
+      <div class="aside-card">
+        <h3>Start with the density</h3>
+        <p>Dimensions and weight in, cube, pcf and class out, with a printable worksheet.</p>
+        <a class="btn btn-primary" href="../">Freight class calculator</a>
+      </div>
+      <div class="aside-card">
+        <h3>Next in this series</h3>
+        <ul>
+          <li><a href="nmfc-13-step-density-scale.html">The 13-step density scale</a></li>
+          <li><a href="measure-pallet-dimensions.html">How to measure a pallet</a></li>
+          <li><a href="reweigh-and-reclass-fees.html">Reweigh and reclass fees</a></li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Freight Class Lab</strong> — free LTL freight class and density tools.</p>
+      <p class="fine">Estimates only. The class that applies is the one in the NMFC item for your commodity. NMFC® is a registered trademark of the National Motor Freight Traffic Association, Inc.; this site is not affiliated with or endorsed by NMFTA.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../density-table/">Density table</a>
+      <a href="../cubic-feet-calculator/">Cubic feet</a>
+      <a href="./">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

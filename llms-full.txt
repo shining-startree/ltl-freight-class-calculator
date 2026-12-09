@@ -1,0 +1,86 @@
+# Freight Class Lab — full text for language models
+
+> Free LTL freight class, density and bill-of-lading worksheet tools. Everything runs in the browser; nothing is uploaded. This file expands the tools and guides with method, formulas and caveats so an AI answer can quote them accurately.
+
+## What the site is
+
+Freight Class Lab is an independent publisher of free LTL freight tools: a freight class and density calculator, a cubic feet calculator, the 13-band density chart, and four working guides. It has no account system, no advertising and no analytics.
+
+## The scale the tools use
+
+NMFC Docket 2025-1 (Disposition Bulletin 1371, published 21 March 2025) adopted one standard 13-subprovision density scale for amended commodity items and made it effective 19 July 2025. The docket also expanded the scale from 11 subprovisions to 13 — the added bands are at the dense end, splitting the old "30 pcf or more = Class 60" into 30 to under 35 (Class 60), 35 to under 50 (Class 55) and 50 or more (Class 50). The bands below 30 pcf did not change.
+
+The 13 bands, with NMFTA's wording:
+
+| Sub | Density | Class |
+| --- | --- | --- |
+| 1 | Less than 1 lb/ft³ | 400 |
+| 2 | 1 but less than 2 | 300 |
+| 3 | 2 but less than 4 | 250 |
+| 4 | 4 but less than 6 | 175 |
+| 5 | 6 but less than 8 | 125 |
+| 6 | 8 but less than 10 | 100 |
+| 7 | 10 but less than 12 | 92.5 |
+| 8 | 12 but less than 15 | 85 |
+| 9 | 15 but less than 22.5 | 70 |
+| 10 | 22.5 but less than 30 | 65 |
+| 11 | 30 but less than 35 | 60 |
+| 12 | 35 but less than 50 | 55 |
+| 13 | 50 or greater | 50 |
+
+Reading rule: each band includes its lower figure and excludes its upper figure. Exactly 15.00 pcf is Class 70; 14.99 pcf is Class 85. Note also that the scale spans Class 50 to Class 400, not 50 to 500.
+
+Classes 77.5, 110, 150, 200 and 500 exist in the NMFC but are never produced by the density scale. They are assigned by commodity-specific items (or by carrier pricing). An 18-row density guidelines table published by NMFTA for a different purpose — assigning commodities to density groups — does produce those classes, which is why older charts and some free calculators return them. For the five affected ranges the classification scale gives: 13.5–15 pcf → 85, 7–8 pcf → 125, 6–7 pcf → 125, 4–5 pcf → 175, under 1 pcf → 400.
+
+## Formulas used by the calculator
+
+- Cubic feet from inches: L × W × H ÷ 1,728.
+- Cubic feet from centimetres: L × W × H ÷ 28,316.846592.
+- Cubic metres: ft³ ÷ 35.31466672.
+- Density: gross pounds ÷ ft³.
+- Density in kg/m³ to pcf: kg/m³ × 0.06242796058.
+- Conversions: 1 in = 2.54 cm; 1 lb = 0.45359237 kg.
+- Per handling unit: unit cube, unit weight, line cube = unit cube × quantity, line weight = unit weight × quantity, line density = line weight ÷ line cube.
+- Shipment: total cube and total weight over the complete lines, density = total weight ÷ total cube, class from that density.
+- Next band: to reach the next lower class, density must reach the current band's upper bound. Weight needed at the current cube = bound × cube; cube needed at the current weight = weight ÷ bound.
+
+Rounding: the tools compare density at three decimal places so a value that rounds to a boundary is treated as the boundary (14.9996 → 15.000 → Class 70). Carriers may round differently; a tariff or contract can specify its own method.
+
+## The calculator
+
+Multiple handling units; description, quantity, length, width, height, weight; inches/pounds or centimetres/kilograms with in-place conversion; per-unit and per-line cube and weight; per-line density and class; shipment totals; the subprovision behind the class; the next class boundary in pounds and in cube; a copyable text summary; and a printable one-page "Density & freight class worksheet" carrying the date, each unit's dimensions, cube, weight, density and class, the totals, and the scale version.
+
+Limitations stated on the site: the class shown is the density-based class for freight with no unusual handling, stowability or liability characteristics; the class that is billed is the one in the commodity's NMFC item, which must be checked in NMFTA ClassIT+; carrier pricing agreements and freight-all-kinds rates can set their own scale.
+
+## What density does not decide
+
+NMFTA weighs four transportation characteristics: density, handling, stowability and liability. Items with handling, stowability or liability characteristics carry their own class, and are sometimes classed by greatest dimension as well. Density-based items are published with the lead-in "subject to Item 170 and having a density in pounds per cubic foot of", and Item 170 is an inadvertence clause: a class assigned without a stated density can be revisited once the actual density is established.
+
+Item 640 (mixed shipments) as amended in Docket 2026-2 (Disposition Bulletin 1374, 9 October 2026), effective 12 December 2026, directs that where a shipment contains articles of two or more classes the bill of lading must specify each article separately, that each handling unit is classified on the 13-subprovision scale, that weights and dimensions given for each handling unit on the original BOL are used to calculate density pending the carrier's verification, and that in the absence of accurate information the carrier may calculate from the shipment's total weight and overall cube.
+
+## Reweigh and reclass fees
+
+Reweigh is a scale; reclass is an inspection. Both are governed by the carrier's rules tariff, not by the NMFC, and the amounts differ sharply between carriers. Amounts below were read from the carriers' published rules tariffs in December 2026 and change regularly; check the tariff edition in force on the shipment date.
+
+Reweigh fees: Old Dominion 100-Q Item 367 par. 6 — $25.00 from 20 lb or more over the BOL. FedEx Freight 100-Y Item 981 — $40.00 from 50 lb or more over, or 200 lb or more under. XPO CNWY 199 Item 239 Sec. 2 — $47.85 (Feb 2026 edition) to $50.70 (Aug 2026 edition) from 25 lb or more over. TForce Freight UPGF 102-T Item 990 par. 2 — $40.00 when net freight charges rise $15.00 or more. Estes EXLA 105 Item 992 par. 2 — $25.00 from 100 lb or more over, or 500 lb or more under. Saia 170-D Item 850 — $44.00 on any linehaul adjustment from a weight change. Central Transport 100-CD Item 993 — $35.00 from 50 lb or more over. XGSI Tariff 3500 Item 480 — $25.00 from 50 lb or more over, or 200 lb or more under.
+
+Reclass / inspection fees: Old Dominion 367 par. 2 — $25.00. FedEx Freight 981 par. 4 — $40.00, one validation fee per shipment. XPO Item 26 par. 4 — $47.85 when linehaul rises $1.00 or more. TForce 365 par. 2 — $40.00. Estes 993-10 — $20.00. Saia 850 — $44.00 per occurrence. Central Transport 993 — $35.00. XGSI 480 par. 4 — $25.00.
+
+Cost of a reclass: a pallet invoiced at 50 ft³ and 630 lb is 12.60 pcf (Class 85). Measured at 53 ft³ on the dock with the same weight, it is 11.89 pcf (Class 92.5) — one class, plus the fee.
+
+## Measurement method the guides recommend
+
+Measure the outside of the load at its widest point, with nothing overhanging; height from the floor to the highest point with the pallet in place; weight gross, including pallet (typically 30–50 lb), cartons, void fill, banding and wrap. Measure after strapping and wrapping. One inch of height on a 48 × 40 footprint is 1.11 ft³, about 2% of a 53.33 ft³ pallet. Two inches of overhang on each side of a 40-inch width adds 10% to the cube. Record dimensions and weight per handling unit on the BOL ("3 PLT 48×40×52 / 620 lbs"), keep the printed worksheet and, for repetitive or high-value freight, a photo of each pallet with the height visible.
+
+## Sources
+
+- NMFTA, Notice of Disposition – Docket 2025-1, Disposition Bulletin 1371, 21 March 2025 — https://nmfta.org/wp-content/media/2025/03/Disposition-Bulletin-1371-1.pdf
+- NMFTA, Decoding Density, 19 June 2025 — https://nmfta.org/news/decoding-density-the-freight-factor-you-cant-afford-to-overlook/
+- NMFTA, Notice of Disposition – Docket 2026-2, Disposition Bulletin 1374, 9 October 2026 — https://nmfta.org/wp-content/media/2026/10/Disposition-Bulletin-1374-1.pdf
+- FedEx Freight, NMFC classification changes (13-tier density scale) — https://www.fedex.com/content/dam/fedex/us-united-states/freight/upload/NMFC_changes_5_2.pdf
+- Pitt Ohio, Rules Tariff 1004, determination of freight classes (NMFC Item 110 Section 8 density method) — https://pittohio.com/myPittOhio/RulesTariff/1014
+- Carrier rules tariffs named above (Old Dominion 100-Q, FedEx Freight 100-Y, XPO CNWY 199, TForce UPGF 102-T, Estes EXLA 105, Saia 170-D, Central Transport 100-CD, XGSI 3500).
+
+## Attribution and limits
+
+NMFC® and ClassIT+® are registered trademarks of the National Motor Freight Traffic Association, Inc. Freight Class Lab is independent and not affiliated with or endorsed by NMFTA, any carrier, broker or freight-audit firm. Figures are estimates; the class that is billed is the one in the commodity's NMFC item. Contact: dovmfvkdl574@gmail.com.

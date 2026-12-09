@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Freight Class Lab — Who Runs It and How the Numbers Are Checked</title>
+<meta name="description" content="Freight Class Lab is an independent set of free LTL freight class tools. How the density scale is sourced, how the calculator is tested, what it does not do, and how to report a mistake.">
+<link rel="canonical" href="https://shining-startree.github.io/ltl-freight-class-calculator/about.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0B1E3A">
+<meta name="author" content="Freight Class Lab">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freight Class Lab">
+<meta property="og:title" content="About Freight Class Lab">
+<meta property="og:description" content="Who runs the tools, where the scale is sourced from, how the calculator is tested, and what it deliberately does not claim.">
+<meta property="og:url" content="https://shining-startree.github.io/ltl-freight-class-calculator/about.html">
+<meta property="og:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1E3A'/%3E%3Cpath d='M12 26h24v14H12zM36 31h8l8 6v3H36z' fill='none' stroke='%2320C7B8' stroke-width='3.4' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3Ccircle cx='46' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="freight.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "url": "https://shining-startree.github.io/ltl-freight-class-calculator/about.html",
+  "name": "About Freight Class Lab",
+  "inLanguage": "en",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "Freight Class Lab",
+    "url": "https://shining-startree.github.io/ltl-freight-class-calculator/",
+    "description": "An independent publisher of free, browser-based LTL freight class and density tools.",
+    "email": "dovmfvkdl574@gmail.com"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="14" fill="#12294A"/>
+        <path d="M12 26h24v14H12zM36 31h8l8 6v3H36z" fill="none" stroke="#20C7B8" stroke-width="3.4" stroke-linejoin="round"/>
+        <circle cx="20" cy="44" r="3.4" fill="none" stroke="#20C7B8" stroke-width="3"/>
+        <circle cx="46" cy="44" r="3.4" fill="none" stroke="#20C7B8" stroke-width="3"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Freight Class Lab</strong>
+        <small>LTL class, density &amp; BOL tools</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <nav class="header-nav" aria-label="Tools and guides">
+        <a href="./">Calculator</a>
+        <a href="density-table/">Density table</a>
+        <a href="cubic-feet-calculator/">Cubic feet</a>
+        <a href="guides/">Guides</a>
+        <a href="about.html" class="is-current" aria-current="page">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <span class="pill">Free · no signup</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="article-hero">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1>An independent freight tool, run by one publisher</h1>
+      <p class="lede">
+        Freight Class Lab is a small set of free LTL tools built for the person who has to put a class on a BOL
+        and defend it later: a shipping clerk, an ops manager at a small manufacturer, a forwarder pricing a
+        one-off.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:clamp(30px,5vw,56px)">
+    <div class="prose">
+      <h2>Why it exists</h2>
+      <p>
+        Most free freight class calculators answer a question nobody asked. They take a density and show a class
+        without saying which table produced it, which matters because two different tables are in circulation
+        and they disagree in five places. They also stop at the number: the part that actually costs money is
+        what you write on the BOL and whether you can show a reweigh clerk how you measured.
+      </p>
+      <p>
+        So this site does three things differently. Every result names the band it came from and the version of
+        the scale in force (Docket 2025-1, effective 19 July 2025). Every calculation can be printed as a dated
+        worksheet with each handling unit's dimensions, cube, density and class. And the pages say plainly where
+        density does not decide the class, instead of implying a guarantee.
+      </p>
+
+      <h2>How the numbers are checked</h2>
+      <ul>
+        <li>The 13 bands, their wording and their class values come from NMFTA's Disposition Bulletin 1371 for Docket 2025-1, and are cross-checked against the same table as reproduced by FedEx Freight and by carrier rules tariffs.</li>
+        <li>Boundary behaviour is tested at every break: 0.999, 1.00, 2.00, 4.00, 6.00, 8.00, 10.00, 12.00, 15.00, 22.50, 30.00, 35.00, 50.00 and their near-neighbours. Exactly 15.00 pcf returns Class 70; 14.99 returns 85.</li>
+        <li>Conversions are tested against exact factors: 1 inch = 2.54 cm, 1 lb = 0.45359237 kg, 1 ft³ = 1,728 in³ = 28,316.846592 cm³ = 0.028316846592 m³.</li>
+        <li>Fee figures in the billing guide are quoted with the carrier's tariff item and effective date, so each one can be traced and re-checked.</li>
+      </ul>
+      <p>
+        Where a source changed after publication, the page is updated and the change noted. The scale version and
+        the check date appear on the <a href="density-table/">density table</a> and on every printed worksheet.
+      </p>
+
+      <h2>What this site does not do</h2>
+      <ul>
+        <li>It does not look up your NMFC item. ClassIT+ is NMFTA's subscription service and the only authoritative way to match a commodity to an item and subprovision.</li>
+        <li>It does not quote rates. Class is one input to a rate; carrier pricing, discounts, accessorials and distance decide the rest.</li>
+        <li>It does not store, upload or sell anything you type. The calculator runs in your browser; see the <a href="privacy.html">privacy page</a>.</li>
+      </ul>
+
+      <h2>Who runs it</h2>
+      <p>
+        Freight Class Lab is run by an independent web-tools publisher. It is not affiliated with, endorsed by or
+        sponsored by the National Motor Freight Traffic Association, any carrier, broker or freight-audit firm,
+        and it carries no carrier advertising or affiliate offers. NMFC® and ClassIT+® are registered trademarks
+        of the National Motor Freight Traffic Association, Inc., used here only to refer to the classification
+        itself.
+      </p>
+      <p>
+        Corrections are welcome and are the fastest way to improve the site. If a figure disagrees with a primary
+        source, send the source and the paragraph: <a href="contact.html">contact page</a>.
+      </p>
+
+      <h2>How it stays free</h2>
+      <p>
+        The tools cost nothing to run beyond hosting, and there is no account, no upsell and no paywall. If the
+        site ever carries advertising, it will be clearly separated from the tools and will not affect a
+        calculation; the privacy page describes what that would involve before it happens.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Freight Class Lab</strong> — free LTL freight class and density tools.</p>
+      <p class="fine">Estimates only. The class that applies is the one in the NMFC item for your commodity. NMFC® is a registered trademark of the National Motor Freight Traffic Association, Inc.; this site is not affiliated with or endorsed by NMFTA.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="density-table/">Density table</a>
+      <a href="cubic-feet-calculator/">Cubic feet</a>
+      <a href="guides/">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

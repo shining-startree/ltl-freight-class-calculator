@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — What Freight Class Lab Stores (Nothing You Type Leaves Your Browser)</title>
+<meta name="description" content="Freight Class Lab runs entirely in your browser. No accounts, no analytics, no cookies, no uploads; the only stored data is your last calculation, kept in your own browser's local storage and deletable at any time.">
+<link rel="canonical" href="https://shining-startree.github.io/ltl-freight-class-calculator/privacy.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0B1E3A">
+<meta name="author" content="Freight Class Lab">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freight Class Lab">
+<meta property="og:title" content="Privacy — Freight Class Lab">
+<meta property="og:description" content="No accounts, no analytics, no cookies, no uploads. Your last calculation stays in your own browser.">
+<meta property="og:url" content="https://shining-startree.github.io/ltl-freight-class-calculator/privacy.html">
+<meta property="og:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1E3A'/%3E%3Cpath d='M12 26h24v14H12zM36 31h8l8 6v3H36z' fill='none' stroke='%2320C7B8' stroke-width='3.4' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3Ccircle cx='46' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="freight.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="14" fill="#12294A"/>
+        <path d="M12 26h24v14H12zM36 31h8l8 6v3H36z" fill="none" stroke="#20C7B8" stroke-width="3.4" stroke-linejoin="round"/>
+        <circle cx="20" cy="44" r="3.4" fill="none" stroke="#20C7B8" stroke-width="3"/>
+        <circle cx="46" cy="44" r="3.4" fill="none" stroke="#20C7B8" stroke-width="3"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Freight Class Lab</strong>
+        <small>LTL class, density &amp; BOL tools</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <nav class="header-nav" aria-label="Tools and guides">
+        <a href="./">Calculator</a>
+        <a href="density-table/">Density table</a>
+        <a href="cubic-feet-calculator/">Cubic feet</a>
+        <a href="guides/">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <span class="pill">Free · no signup</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="article-hero">
+    <div class="wrap">
+      <p class="eyebrow">Privacy</p>
+      <h1>What this site stores: nothing you type</h1>
+      <p class="lede">Last updated 9 December 2026.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:clamp(30px,5vw,56px)">
+    <div class="prose">
+      <span class="toc" style="display:block">
+        <strong>Short version</strong>
+        No account, no signup, no analytics, no advertising, no cookies set by this site. Every calculation runs
+        as JavaScript in your browser. Your last calculation is saved in your own browser's local storage so the
+        page can pick up where you left off; it never goes to a server, and clearing your browser data removes it.
+      </span>
+
+      <h2>What happens to what you enter</h2>
+      <p>
+        Dimensions, weights, quantities and descriptions are processed by JavaScript running on your device. They
+        are not transmitted to this site's host or to anyone else. The site is served as static files from GitHub
+        Pages, which receives the ordinary request information any web server receives (IP address, requested
+        page, user agent, date) in order to deliver the page; that is GitHub's processing, described in GitHub's
+        own privacy statement, and it does not include anything you type into the calculator.
+      </p>
+
+      <h2>Local storage</h2>
+      <p>
+        The calculator saves your last entries under the key <code>fcl.calc.v1</code> in your browser's local
+        storage. This is what lets you return to a half-finished shipment. It is stored only in that browser on
+        that device, it is not a cookie, and it is not readable by any other site. To delete it, clear site data
+        for this page in your browser settings, or use a private window. The calculator also works with local
+        storage blocked; it simply will not remember your entries.
+      </p>
+
+      <h2>No accounts, no cookies, no trackers</h2>
+      <p>
+        There is no login, no newsletter, no comment system and no contact form. The site loads no third-party
+        scripts, fonts or images: everything it needs is served from the same place as the page. It sets no
+        cookies of its own and uses no analytics or session recording.
+      </p>
+
+      <h2>Printing and PDFs</h2>
+      <p>
+        The “Print / save BOL sheet” button uses your browser's own print function. The worksheet is assembled on
+        your device and handed to the browser; if you choose “Save as PDF”, the file is written where your browser
+        saves downloads. Nothing is sent to this site.
+      </p>
+
+      <h2>If advertising is added later</h2>
+      <p>
+        The site is currently free and carries no advertising. If advertising is introduced, this page will be
+        updated before it appears, and it will say which provider is used, what cookies or identifiers that
+        provider sets, and how to opt out — including, for Google AdSense, the use of advertising cookies and the
+        Google Ads Settings page. No advertising would be placed inside the calculator's result area, and no
+        calculation data would be shared with an advertiser.
+      </p>
+
+      <h2>Email</h2>
+      <p>
+        If you write to the address on the <a href="contact.html">contact page</a>, your message and address are
+        kept only as long as needed to deal with it, are not added to a mailing list, and are not shared for
+        marketing. You can ask for a message to be deleted.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        The tools are intended for business use and are not directed at children. No personal information is
+        collected from anyone, so none is knowingly collected from a child.
+      </p>
+
+      <h2>Changes and contact</h2>
+      <p>
+        If what the site does changes, this page changes with it and the date at the top moves. Questions about
+        this policy: <a href="mailto:dovmfvkdl574@gmail.com">dovmfvkdl574@gmail.com</a>.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Freight Class Lab</strong> — free LTL freight class and density tools.</p>
+      <p class="fine">Estimates only. The class that applies is the one in the NMFC item for your commodity. NMFC® is a registered trademark of the National Motor Freight Traffic Association, Inc.; this site is not affiliated with or endorsed by NMFTA.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="density-table/">Density table</a>
+      <a href="cubic-feet-calculator/">Cubic feet</a>
+      <a href="guides/">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

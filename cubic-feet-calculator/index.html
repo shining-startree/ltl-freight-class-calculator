@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cubic Feet Calculator for Pallets &amp; Cartons (in, cm, ft³, m³) | Freight Class Lab</title>
+<meta name="description" content="Convert pallet or carton dimensions to cubic feet and cubic metres, multiply by quantity, and turn the result into density and freight class. Inches or centimetres, pounds or kilograms, in the browser.">
+<link rel="canonical" href="https://shining-startree.github.io/ltl-freight-class-calculator/cubic-feet-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0B1E3A">
+<meta name="author" content="Freight Class Lab">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freight Class Lab">
+<meta property="og:title" content="Cubic feet calculator for pallets and cartons">
+<meta property="og:description" content="Dimensions in inches or centimetres to cubic feet and cubic metres, with density and freight class when you add a weight.">
+<meta property="og:url" content="https://shining-startree.github.io/ltl-freight-class-calculator/cubic-feet-calculator/">
+<meta property="og:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cubic feet calculator for pallets and cartons">
+<meta name="twitter:description" content="in/cm to ft³ and m³, then density and freight class.">
+<meta name="twitter:image" content="https://shining-startree.github.io/ltl-freight-class-calculator/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1E3A'/%3E%3Cpath d='M12 26h24v14H12zM36 31h8l8 6v3H36z' fill='none' stroke='%2320C7B8' stroke-width='3.4' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3Ccircle cx='46' cy='44' r='3.4' fill='none' stroke='%2320C7B8' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css?v=1">
+<link rel="stylesheet" href="../freight.css?v=1">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cubic Feet Calculator for Pallets and Cartons",
+  "url": "https://shining-startree.github.io/ltl-freight-class-calculator/cubic-feet-calculator/",
+  "description": "Converts pallet or carton dimensions in inches or centimetres to cubic feet and cubic metres, multiplies by quantity, and shows density in pounds per cubic foot with the matching density-based freight class.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (runs in a web browser)",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Freight Class Calculator", "item": "https://shining-startree.github.io/ltl-freight-class-calculator/" },
+    { "@type": "ListItem", "position": 2, "name": "Cubic feet calculator", "item": "https://shining-startree.github.io/ltl-freight-class-calculator/cubic-feet-calculator/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many cubic inches are in a cubic foot?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1,728 cubic inches. A cubic foot is 12 × 12 × 12 inches, so divide a cubic-inch figure by 1,728 to get cubic feet." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert cubic centimetres to cubic feet?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Divide by 28,316.85. One cubic foot is 28,316.846592 cubic centimetres, so a carton of 60 × 40 × 40 cm (96,000 cm3) is 3.39 cubic feet." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many cubic feet are in a cubic metre?",
+      "acceptedAnswer": { "@type": "Answer", "text": "35.3147 cubic feet. Going the other way, divide cubic feet by 35.3147 to get cubic metres." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should pallet height include the pallet itself?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Measure from the floor to the top of the load with the pallet in place, because the pallet occupies cube that the carrier will charge for. A standard stringer pallet adds about 5 to 6 inches." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="14" fill="#12294A"/>
+        <path d="M12 26h24v14H12zM36 31h8l8 6v3H36z" fill="none" stroke="#20C7B8" stroke-width="3.4" stroke-linejoin="round"/>
+        <circle cx="20" cy="44" r="3.4" fill="none" stroke="#20C7B8" stroke-width="3"/>
+        <circle cx="46" cy="44" r="3.4" fill="none" stroke="#20C7B8" stroke-width="3"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Freight Class Lab</strong>
+        <small>LTL class, density &amp; BOL tools</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <nav class="header-nav" aria-label="Tools and guides">
+        <a href="../">Calculator</a>
+        <a href="../density-table/">Density table</a>
+        <a href="../cubic-feet-calculator/" class="is-current" aria-current="page">Cubic feet</a>
+        <a href="../guides/">Guides</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <span class="pill">Free · no signup</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="article-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../">Calculator</a><span class="sep">/</span><span class="here">Cubic feet</span>
+      </nav>
+      <p class="eyebrow">Volume &amp; density</p>
+      <h1>Cubic feet calculator for pallets and cartons</h1>
+      <p class="lede">
+        Length × width × height, converted to cubic feet and cubic metres, times the quantity. Add the weight
+        and the same page gives you density in pounds per cubic foot and the freight class it falls in.
+      </p>
+    </div>
+  </section>
+
+  <section class="tool" id="tool">
+    <div class="wrap" style="padding-bottom:clamp(24px,4vw,48px)">
+      <div class="calc-bar">
+        <div class="unit-switch" role="group" aria-label="Measurement units">
+          <button type="button" data-units="imp" aria-pressed="true">Inches · pounds</button>
+          <button type="button" data-units="metric" aria-pressed="false">Centimetres · kilograms</button>
+        </div>
+      </div>
+
+      <div class="split">
+        <form class="card form" id="cf-form" novalidate autocomplete="off">
+          <div class="cf-form">
+            <label><span>Length <em data-dim-unit>in</em></span><input id="cf-l" type="text" inputmode="decimal" placeholder="48"></label>
+            <label><span>Width <em data-dim-unit>in</em></span><input id="cf-w" type="text" inputmode="decimal" placeholder="40"></label>
+            <label><span>Height <em data-dim-unit>in</em></span><input id="cf-h" type="text" inputmode="decimal" placeholder="48"></label>
+            <label><span>Quantity</span><input id="cf-qty" type="text" inputmode="numeric" placeholder="1" value="1"></label>
+            <label><span>Weight per unit <em data-wt-unit>lb</em> (optional)</span><input id="cf-wt" type="text" inputmode="decimal" placeholder="600"></label>
+          </div>
+          <p class="help">
+            For a pallet, include the pallet: height from the floor to the top of the load, weight as it will
+            be tendered. A stringer pallet adds roughly 5–6 inches of height and 30–50 lb of weight.
+          </p>
+          <div class="form-actions">
+            <a class="btn btn-primary" id="cf-send" href="../">Send to the class calculator</a>
+          </div>
+        </form>
+
+        <div class="card">
+          <h2 style="font-size:1.1rem;margin-bottom:12px">Result</h2>
+          <div class="cf-results" id="cf-results"></div>
+          <p class="help" style="margin-top:12px">
+            Volume is rounded for display and carried at full precision in the density figure. The class is the
+            density-based class from the <a href="../density-table/">13-subprovision scale</a>; your commodity's
+            NMFC item decides the class that is billed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="explain">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The three conversions that cover almost every case</h2>
+        <p>
+          <strong>Cubic inches to cubic feet:</strong> divide by 1,728. A 48 × 40 × 48 inch pallet is 92,160 in³,
+          which is 53.33 ft³.<br>
+          <strong>Cubic centimetres to cubic feet:</strong> divide by 28,316.85. A 120 × 100 × 120 cm pallet is
+          1,440,000 cm³, which is 50.85 ft³.<br>
+          <strong>Cubic feet to cubic metres:</strong> divide by 35.3147. The same 53.33 ft³ is 1.51 m³.
+        </p>
+        <p>
+          A commercial LTL rate is built on weight, class and distance, and the class is usually a function of
+          density. That makes the cube the part of the calculation most exposed to a mistake: an inch of
+          over-measure on a pallet is roughly a 2% change in cube, which at a band boundary is a whole class.
+          Measure the outside of the load, with nothing overhanging the deck, and write the figure down before
+          the pallet leaves the dock.
+        </p>
+
+        <h2>Common handling units, measured</h2>
+        <div class="table-wrap">
+          <table class="bol-table">
+            <thead><tr><th scope="col">Unit</th><th scope="col">Cubic inches</th><th scope="col">Cubic feet</th><th scope="col">Weight</th><th scope="col">Density</th><th scope="col">Class</th></tr></thead>
+            <tbody>
+              <tr><td>48 × 40 × 48 in pallet</td><td>92,160</td><td>53.33</td><td>600 lb</td><td>11.25 pcf</td><td>92.5</td></tr>
+              <tr><td>48 × 40 × 60 in pallet</td><td>115,200</td><td>66.67</td><td>900 lb</td><td>13.50 pcf</td><td>85</td></tr>
+              <tr><td>48 × 40 × 72 in pallet</td><td>138,240</td><td>80.00</td><td>700 lb</td><td>8.75 pcf</td><td>100</td></tr>
+              <tr><td>48 × 48 × 48 in gaylord</td><td>110,592</td><td>64.00</td><td>450 lb</td><td>7.03 pcf</td><td>125</td></tr>
+              <tr><td>40 × 30 × 30 in crate</td><td>36,000</td><td>20.83</td><td>380 lb</td><td>18.24 pcf</td><td>70</td></tr>
+              <tr><td>24 × 18 × 18 in carton</td><td>7,776</td><td>4.50</td><td>95 lb</td><td>21.11 pcf</td><td>70</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Each row is density alone, to show how cube moves the answer for a plausible load. Real freight has its
+          own weight: a 24 × 18 × 18 carton of books and the same carton of pillows are the same cube and
+          different classes.
+        </p>
+
+        <h2>Why cube is where disputes start</h2>
+        <p>
+          A carrier that reweighs a shipment measures two things: weight and cube. Weight disputes are easy to
+          settle with a scale ticket; cube disputes are settled by re-measuring the freight, and the carrier's
+          measurement is taken as the one that counts unless the shipper documented its own. That is why the
+          worksheet on the main calculator prints the dimensions next to the density: if a reclass bill arrives
+          quoting a cube different from yours, the comparison is immediate.
+        </p>
+        <p>
+          Three habits remove most of the gap. Measure after the load is strapped, not before. Include pallet
+          height and any pallet overhang. Round up to the nearest inch rather than down, because a carrier will.
+          If your freight is palletized with a partial top layer that squashes under load, measure the height
+          after the stretch wrap pulls it down, then add an inch.
+        </p>
+
+        <h2>Cubic feet to density in one step</h2>
+        <p>
+          Density is gross pounds divided by cubic feet. 600 lb in 53.33 ft³ is 11.25 pcf, which sits in the
+          band “10 but less than 12” and returns Class 92.5. Put the same weight in a 48 × 40 × 48 inch pallet
+          built to 60 inches and the density is 9.00 pcf, Class 100 — nine tenths of a cent per pound difference
+          in linehaul on some tariffs, and nothing at all on others. That is the whole reason to measure rather
+          than guess.
+        </p>
+        <p>
+          From cubic metres, density in kg/m³ × 0.06243 gives pcf. A 1.51 m³ pallet at 272 kg is 180 kg/m³,
+          which is 11.24 pcf — the same answer, arrived at metrically.
+        </p>
+      </div>
+      <p style="margin-top:26px"><a class="btn btn-primary" href="../">Open the full freight class calculator</a></p>
+    </div>
+  </section>
+
+  <section class="explain" id="faq" style="background:transparent;border-top:0">
+    <div class="wrap">
+      <h2>Cubic feet questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How many cubic inches are in a cubic foot?</summary>
+          <p>1,728 cubic inches. A cubic foot is 12 × 12 × 12 inches, so divide a cubic-inch figure by 1,728 to get cubic feet.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I convert cubic centimetres to cubic feet?</summary>
+          <p>Divide by 28,316.85. One cubic foot is 28,316.846592 cubic centimetres, so a carton of 60 × 40 × 40 cm (96,000 cm³) is 3.39 cubic feet.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How many cubic feet are in a cubic metre?</summary>
+          <p>35.3147 cubic feet. Going the other way, divide cubic feet by 35.3147 to get cubic metres.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should pallet height include the pallet itself?</summary>
+          <p>Yes. Measure from the floor to the top of the load with the pallet in place, because the pallet occupies cube that the carrier will charge for. A standard stringer pallet adds about 5 to 6 inches.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Freight Class Lab</strong> — free LTL freight class and density tools.</p>
+      <p class="fine">Estimates only. The class that applies is the one in the NMFC item for your commodity. NMFC® is a registered trademark of the National Motor Freight Traffic Association, Inc.; this site is not affiliated with or endorsed by NMFTA.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../density-table/">Density table</a>
+      <a href="../cubic-feet-calculator/">Cubic feet</a>
+      <a href="../guides/">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../core.js?v=1"></script>
+<script src="../cubic.js?v=1"></script>
+</body>
+</html>
