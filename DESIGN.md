@@ -188,12 +188,14 @@ and stays `noindex,follow`.
 | Hero entrance (eyebrow → title → lede → chips) | 0.62s, 70ms stagger | opacity, translateY(14px) |
 | Scroll reveal (cards, FAQ, hub cards) | 0.55s, 70ms stagger | opacity, translateY(16px) |
 | Cursor spotlight | 0.28s fade | radial-gradient position |
-| Marker travel on the gauge | 0.5s | transform |
+| Marker travel on the gauge | 0.5s | `left` on a zero-width pin |
 | Class badge pop | 0.42s | transform scale |
 | Aurora drift | 64s alternate | transform |
 
-Rules: only `transform` and `opacity` animate; nothing loops louder than 6°/second; the working
-area of the calculator never animates its layout. `prefers-reduced-motion: reduce` switches off
+Rules: `transform` and `opacity` carry the motion; the one exception is the gauge marker's
+zero-width pin, which moves with `left` (a percentage translate would be measured against the
+2px line, not the track, so the marker could not be placed inside a band that way). Nothing
+loops louder than 6°/second, and the working area of the calculator never animates its layout. `prefers-reduced-motion: reduce` switches off
 the aurora, the entrance, the reveal, the marker transition and the badge pop — the page then
 renders in its final state on first paint.
 
