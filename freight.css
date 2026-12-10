@@ -473,3 +473,42 @@
   .error-mark { width: 230px; }
   .error-list { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ============================================================
+   Result → next step
+   Sits directly under the calculator result. States what the
+   number does not cover, then the two next moves. Additive:
+   tokens unchanged, nothing above a result is promoted.
+   ============================================================ */
+.next-step {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-top: 18px; padding: 16px 18px;
+  border: 1px solid var(--color-accent-line);
+  border-left-width: 3px;
+  border-radius: var(--rad-lg);
+  background: linear-gradient(120deg, var(--color-accent-soft), rgba(16, 42, 76, 0.62) 62%);
+}
+.next-step p { margin: 0; max-width: 88ch; font-size: 0.88rem; line-height: 1.58; color: var(--ink-2); }
+.next-step p strong { color: var(--ink); font-weight: 650; }
+.next-step .ns-count {
+  display: inline-block; margin-right: 8px; padding: 2px 8px;
+  border-radius: var(--rad-pill); background: var(--teal-300); color: #04221a;
+  font-family: var(--mono); font-size: 0.68rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 1px;
+}
+.next-step .ns-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.next-step .ns-fine { font-size: 0.76rem; color: var(--muted); }
+.next-step .ns-lab {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+  border-top: 1px solid var(--line); padding-top: 10px;
+  font-size: 0.78rem; color: var(--muted);
+}
+.next-step .ns-lab a { color: var(--ink-2); text-decoration: none; border-bottom: 1px dotted var(--color-border-strong); }
+.next-step .ns-lab a:hover { color: var(--teal); border-bottom-color: var(--teal); }
+.next-step .ns-lab-label {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--teal);
+}
+@media (max-width: 620px) {
+  .next-step .btn { width: 100%; justify-content: center; }
+}

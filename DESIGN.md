@@ -170,6 +170,14 @@ holds its own copy of the scale.
 Number columns right-aligned, tabular numerals, 0.7rem uppercase heads. On phones the BOL
 table becomes stacked cards (`data-label` rows) rather than a horizontal scroll.
 
+### Next-step block (`.next-step`)
+Sits directly under the calculator's result column and nowhere else: a 3px left accent border, the
+accent-soft gradient, `--rad-lg`. Its job is to say what the number does not cover (a reweigh or
+reclass, an NMFC item with its own class) before offering the two next moves — the printable scale
+and the landed-cost calculator. A mono pill carries the one idea ("One band"), then one bold
+sentence, prose, buttons, a fine-print line, and a `.ns-lab` row of links in the same lab. It is
+never placed above a result and never carries a countdown or a discount.
+
 ### Print sheet
 `@page letter portrait`, 14mm margins, Arial 10.5pt, black on white, `print-color-adjust: exact`
 only where a grey fill carries meaning. The calculator page prints nothing but `#print-sheet`.
@@ -207,7 +215,9 @@ These are design constraints, not copy notes:
 
 1. **Never print a class the density scale does not produce.** 77.5, 110, 150, 200 and 500 are
    real NMFC classes and all five are off this scale. A gauge segment, a badge or a table cell
-   never invents one.
+   never invents one. The single exception is the "then and now" table in the 19 July 2025
+   section, where they appear only in a column headed "Older chart" with a note that the page
+   cannot return them.
 2. **Bands are half-open.** Lower figure included, upper excluded. 15.00 pcf is Class 70;
    14.99 pcf is Class 85. The explorer, the gauge note and the FAQ all state it the same way.
 3. **Scale version travels with the number.** Every result, the BOL sheet and the printed

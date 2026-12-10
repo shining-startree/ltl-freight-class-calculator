@@ -29,7 +29,7 @@
 <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="styles.css?v=2">
-<link rel="stylesheet" href="freight.css?v=2">
+<link rel="stylesheet" href="freight.css?v=3">
 
 <script type="application/ld+json">
 {
@@ -215,6 +215,24 @@
         </div>
       </div>
 
+      <div class="next-step">
+        <p><span class="ns-count">One band</span>
+          <strong>One band off is the rate on every hundredweight in the shipment, not a rounding error.</strong>
+          Two things can still move this number after you quote it: a reweigh or reclass on inspection, which the
+          carrier rules tariff provides for (Item 367), and an NMFC item that fixes its own class whatever the
+          density says. The printed worksheet carries the density and the scale version so both can be checked.</p>
+        <div class="ns-actions">
+          <a class="btn btn-primary btn-sm" href="density-table/">Open the 13-band table →</a>
+          <a class="btn btn-ghost btn-sm" href="https://tariff.starlightweblab.com/">Importing too? Add the duty →</a>
+        </div>
+        <p class="ns-fine">Density-only estimate on the 13-subprovision scale effective 19 July 2025. The class that bills is the one in the commodity's NMFC item.</p>
+        <p class="ns-lab"><span class="ns-lab-label">Rest of the lab</span>
+          <a href="cubic-feet-calculator/">Cubic feet converter</a>
+          <a href="guides/">Guides</a>
+          <a href="https://starlightweblab.com/">All three tools</a>
+        </p>
+      </div>
+
       <section class="bol-card card">
         <div class="bol-head">
           <h2>BOL density worksheet</h2>
@@ -305,6 +323,26 @@
         an off-scale class.
       </p>
 
+      <div class="table-wrap">
+        <table class="bol-table">
+          <caption class="help" style="text-align:left;padding:0 0 8px">Then and now: the five classes older charts still print, and what the current scale returns for the same density.</caption>
+          <thead>
+            <tr><th scope="col">Density</th><th scope="col">Older chart</th><th scope="col">Since 19 Jul 2025</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>13.5 to under 15 pcf</td><td>77.5</td><td>85</td></tr>
+            <tr><td>7 to under 8 pcf</td><td>110</td><td>125</td></tr>
+            <tr><td>6 to under 7 pcf</td><td>150</td><td>125</td></tr>
+            <tr><td>4 to under 5 pcf</td><td>200</td><td>175</td></tr>
+            <tr><td>Under 1 pcf</td><td>500</td><td>400</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        The middle column is history, not a class this page can return. It is printed here only so an old quote can
+        be traced to the chart it came from; the calculator itself never prints one of those five numbers.
+      </p>
+
       <h2>Worked examples</h2>
       <div class="table-wrap">
         <table class="bol-table">
@@ -390,6 +428,33 @@
           <summary>Does the calculator work in centimetres and kilograms?</summary>
           <p>Yes. Switch the unit control to metric and the fields convert in place. Every result is shown in both systems: cubic feet and cubic metres, pounds and kilograms, pcf and kilograms per cubic metre.</p>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="explain" id="family">
+    <div class="wrap">
+      <h2>The two numbers after the class</h2>
+      <p class="prose" style="max-width:78ch">
+        The class sets what the freight bills at. What the shipment costs once it lands, and whether the product
+        can be found once it is in the country, are separate questions with separate tools.
+      </p>
+      <div class="cards3">
+        <article class="mini-card">
+          <h3>Duty and landed cost</h3>
+          <p>For imports: MFN duty, Section 301 and 232, MPF and HMF stacked per unit, with the retail price you need for your margin.</p>
+          <p><a href="https://tariff.starlightweblab.com/">Landed Cost Calculator →</a></p>
+        </article>
+        <article class="mini-card">
+          <h3>All three tools</h3>
+          <p>Freight class, US import landed cost and JSON-LD for AI search, each on its own subdomain of the same lab.</p>
+          <p><a href="https://starlightweblab.com/">Starlight Web Lab →</a></p>
+        </article>
+        <article class="mini-card">
+          <h3>Cube and density on their own</h3>
+          <p>The converter for a single carton, in inches or centimetres, when you only need the cube and the pcf.</p>
+          <p><a href="cubic-feet-calculator/">Cubic feet calculator →</a></p>
+        </article>
       </div>
     </div>
   </section>
