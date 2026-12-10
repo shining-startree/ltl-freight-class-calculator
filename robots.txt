@@ -1,5 +1,5 @@
 # Freight Class Lab — free LTL freight class & density tools
-# https://shining-startree.github.io/ltl-freight-class-calculator/
+# https://ltl.starlightweblab.com/
 
 User-agent: *
 Allow: /
@@ -51,4 +51,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://shining-startree.github.io/ltl-freight-class-calculator/sitemap.xml
+Sitemap: https://ltl.starlightweblab.com/sitemap.xml

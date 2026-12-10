@@ -6,16 +6,16 @@ Freight Class Lab is an independent publisher of LTL freight tools. The site exi
 
 ## Tools
 
-- [Freight Class & Density Calculator](https://shining-startree.github.io/ltl-freight-class-calculator/): Handles multiple handling units with description, quantity, length, width, height and weight, in inches/pounds or centimetres/kilograms. Returns cubic feet, cubic metres, gross weight in lb and kg, density in pcf and kg/m³, the density-based class with its subprovision, the per-line class, shipment totals, and the weight or cube needed to reach the next lower class. A live gauge shows where the shipment sits among the 13 bands, and an interactive band explorer compares the current scale with the 11-subprovision scale in force before 19 July 2025. Prints a one-page BOL density worksheet. Free, client-side only.
-- [Cubic Feet Calculator](https://shining-startree.github.io/ltl-freight-class-calculator/cubic-feet-calculator/): Converts pallet or carton dimensions in inches or centimetres to cubic feet and cubic metres, multiplies by quantity, and shows density and class when a weight is added; passes the figures to the class calculator in one click.
-- [13-band density table](https://shining-startree.github.io/ltl-freight-class-calculator/density-table/): The printable chart, Class 400 below 1 pcf to Class 50 at 50 pcf, with NMFTA's published wording for each band, the half-open boundary rule, the five classes the scale never produces, and the 2025 changes.
+- [Freight Class & Density Calculator](https://ltl.starlightweblab.com/): Handles multiple handling units with description, quantity, length, width, height and weight, in inches/pounds or centimetres/kilograms. Returns cubic feet, cubic metres, gross weight in lb and kg, density in pcf and kg/m³, the density-based class with its subprovision, the per-line class, shipment totals, and the weight or cube needed to reach the next lower class. A live gauge shows where the shipment sits among the 13 bands, and an interactive band explorer compares the current scale with the 11-subprovision scale in force before 19 July 2025. Prints a one-page BOL density worksheet. Free, client-side only.
+- [Cubic Feet Calculator](https://ltl.starlightweblab.com/cubic-feet-calculator/): Converts pallet or carton dimensions in inches or centimetres to cubic feet and cubic metres, multiplies by quantity, and shows density and class when a weight is added; passes the figures to the class calculator in one click.
+- [13-band density table](https://ltl.starlightweblab.com/density-table/): The printable chart, Class 400 below 1 pcf to Class 50 at 50 pcf, with NMFTA's published wording for each band, the half-open boundary rule, the five classes the scale never produces, and the 2025 changes.
 
 ## Guides
 
-- [The NMFC 13-step density scale, band by band](https://shining-startree.github.io/ltl-freight-class-calculator/guides/nmfc-13-step-density-scale.html): Origin in Docket 2025-1, how each band is worded, finding a commodity's subprovision in ClassIT+, Item 170, the Item 640 rule for mixed shipments, and the off-scale classes.
-- [How to measure a pallet for freight class](https://shining-startree.github.io/ltl-freight-class-calculator/guides/measure-pallet-dimensions.html): Pallet height, overhang, stretch wrap, void fill, mixed SKUs, recording dimensions on the BOL, and a worked three-pallet shipment.
-- [Reweigh and reclass fees, carrier by carrier](https://shining-startree.github.io/ltl-freight-class-calculator/guides/reweigh-and-reclass-fees.html): Reweigh and inspection fees for eight carriers with tariff item numbers and effective dates, the weight thresholds that trigger a fee, what a one-band rerate costs, and how to build a dispute that gets paid.
-- [Freight class vs NMFC code](https://shining-startree.github.io/ltl-freight-class-calculator/guides/freight-class-vs-nmfc-code.html): The difference between a rating band and a catalogue entry, what a complete BOL line looks like, and the description mistakes that trigger reclass bills.
+- [The NMFC 13-step density scale, band by band](https://ltl.starlightweblab.com/guides/nmfc-13-step-density-scale.html): Origin in Docket 2025-1, how each band is worded, finding a commodity's subprovision in ClassIT+, Item 170, the Item 640 rule for mixed shipments, and the off-scale classes.
+- [How to measure a pallet for freight class](https://ltl.starlightweblab.com/guides/measure-pallet-dimensions.html): Pallet height, overhang, stretch wrap, void fill, mixed SKUs, recording dimensions on the BOL, and a worked three-pallet shipment.
+- [Reweigh and reclass fees, carrier by carrier](https://ltl.starlightweblab.com/guides/reweigh-and-reclass-fees.html): Reweigh and inspection fees for eight carriers with tariff item numbers and effective dates, the weight thresholds that trigger a fee, what a one-band rerate costs, and how to build a dispute that gets paid.
+- [Freight class vs NMFC code](https://ltl.starlightweblab.com/guides/freight-class-vs-nmfc-code.html): The difference between a rating band and a catalogue entry, what a complete BOL line looks like, and the description mistakes that trigger reclass bills.
 
 ## Facts the site states, with sources
 
@@ -27,11 +27,11 @@ Freight Class Lab is an independent publisher of LTL freight tools. The site exi
 
 ## About and contact
 
-- [About](https://shining-startree.github.io/ltl-freight-class-calculator/about.html): who runs the tools, how the numbers are checked, what the site does not claim.
-- [Contact](https://shining-startree.github.io/ltl-freight-class-calculator/contact.html): email dovmfvkdl574@gmail.com, GitHub issues, what to include in a correction.
-- [Privacy](https://shining-startree.github.io/ltl-freight-class-calculator/privacy.html): no accounts, no analytics, no cookies, no uploads; the last calculation stays in the reader's own browser.
+- [About](https://ltl.starlightweblab.com/about.html): who runs the tools, how the numbers are checked, what the site does not claim.
+- [Contact](https://ltl.starlightweblab.com/contact.html): email hello@starlightweblab.com, GitHub issues, what to include in a correction.
+- [Privacy](https://ltl.starlightweblab.com/privacy.html): no accounts, no analytics, no cookies, no uploads; the last calculation stays in the reader's own browser.
 
 ## Optional
 
-- [Full text for language models](https://shining-startree.github.io/ltl-freight-class-calculator/llms-full.txt): the tools and guides expanded with their method, formulas and caveats.
-- [Sitemap](https://shining-startree.github.io/ltl-freight-class-calculator/sitemap.xml)
+- [Full text for language models](https://ltl.starlightweblab.com/llms-full.txt): the tools and guides expanded with their method, formulas and caveats.
+- [Sitemap](https://ltl.starlightweblab.com/sitemap.xml)

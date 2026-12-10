@@ -1,6 +1,6 @@
 # DESIGN.md — Freight Class Lab
 
-The design system behind [Freight Class Lab](https://shining-startree.github.io/ltl-freight-class-calculator/):
+The design system behind [Freight Class Lab](https://ltl.starlightweblab.com/):
 an LTL freight class and density calculator for freight brokers, warehouse leads and e-commerce
 sellers who quote their own pallets.
 

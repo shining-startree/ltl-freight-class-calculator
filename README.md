@@ -4,7 +4,7 @@ Free, static, client-side tools for LTL shippers: pallet and carton dimensions i
 (pcf) and a freight class on the **NMFC 13-subprovision density scale** out, plus a printable BOL density
 worksheet. No build step, no backend, no third-party scripts, no signup.
 
-Live: https://shining-startree.github.io/ltl-freight-class-calculator/
+Live: https://ltl.starlightweblab.com/
 
 ## Pages
 
@@ -14,7 +14,7 @@ Live: https://shining-startree.github.io/ltl-freight-class-calculator/
 | 13-band density table | `/density-table/` | The printable chart (Class 400 under 1 pcf → Class 50 at 50 pcf) with NMFTA's wording, the boundary rule, the five off-scale classes, 2025 changes, Item 170. |
 | Cubic feet calculator | `/cubic-feet-calculator/` | in/cm → ft³ and m³, × quantity, density and class when a weight is added; hands the figures to the class calculator. |
 | Guides | `/guides/` | Four guides: the 13-step scale, measuring a pallet, reweigh/reclass fees by carrier, class vs NMFC code. |
-| About / Contact / Privacy | `/about.html` etc. | Trust pages; contact is dovmfvkdl574@gmail.com and GitHub issues. |
+| About / Contact / Privacy | `/about.html` etc. | Trust pages; contact is hello@starlightweblab.com and GitHub issues. |
 
 ## The scale
 
