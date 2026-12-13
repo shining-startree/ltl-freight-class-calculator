@@ -1,0 +1,84 @@
+{
+  "checks": [
+    {
+      "name": "the density class is 85 at 13.33 pcf",
+      "pass": true,
+      "detail": "85"
+    },
+    {
+      "name": "the band wording is shown",
+      "pass": true,
+      "detail": "Sub 8 \u00b7 12 but less than 15 lb/ft\u00b3 \u00b7 13.33 pcf"
+    },
+    {
+      "name": "freight includes the fuel surcharge and accessorials",
+      "pass": true,
+      "detail": "1443.6"
+    },
+    {
+      "name": "MPF is at the FY2027 floor for $2,760 of goods",
+      "pass": true,
+      "detail": "{'amount': 34.58, 'bound': 'min'}"
+    },
+    {
+      "name": "duty is 31.5% of the goods value",
+      "pass": true,
+      "detail": "869.4"
+    },
+    {
+      "name": "landed cost is the sum of every line",
+      "pass": true,
+      "detail": "5322.58"
+    },
+    {
+      "name": "per-unit cost divides by the unit count",
+      "pass": true,
+      "detail": "22.177416666666666"
+    },
+    {
+      "name": "doubling the weight moves the class down to 65",
+      "pass": true,
+      "detail": "65"
+    },
+    {
+      "name": "a light pallet lands in a higher class (175)",
+      "pass": true,
+      "detail": "175"
+    },
+    {
+      "name": "a $1,000 entry is informal at a flat $2.77",
+      "pass": true,
+      "detail": "{'amount': 2.77, 'bound': 'informal'}"
+    },
+    {
+      "name": "the CSV carries the landed cost per unit",
+      "pass": true,
+      "detail": "field,value\ndate,2026-12-13\npieces,4\nweight_lb,2400\ncube_ft3,180\ndensity_pcf,13.33\nfreight_class,85\nunits,50\nunit_cost_u"
+    },
+    {
+      "name": "the CSV names the CBP fee year",
+      "pass": true,
+      "detail": "usd,28.87\nlanded_total_usd,2976.37\nlanded_per_unit_usd,59.53\ncbp_fee_year,FY2027"
+    },
+    {
+      "name": "a link fills the cube and weight",
+      "pass": true,
+      "detail": "('100', '2000')"
+    },
+    {
+      "name": "the linked shipment gets its class",
+      "pass": true,
+      "detail": "70"
+    },
+    {
+      "name": "the Tariff Desk short keys fill the same fields",
+      "pass": true,
+      "detail": "('12', '100', '20')"
+    },
+    {
+      "name": "no JavaScript errors",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

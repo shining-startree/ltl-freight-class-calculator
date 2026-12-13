@@ -1,0 +1,136 @@
+/* Freight Class Lab — LTL landed cost page.
+   Only the layout this page needs; colours, type and buttons come from
+   freight.css / styles.css. */
+
+.lc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.lc-form, .lc-result { padding: clamp(16px, 2.2vw, 22px); }
+
+.lc-group { border: 0; margin: 0 0 18px; padding: 0; }
+.lc-group legend {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px; padding: 0;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--ink-2);
+}
+.lc-group legend .n {
+  display: inline-grid; place-items: center;
+  width: 20px; height: 20px; border-radius: 6px;
+  background: var(--teal); color: #06262a;
+  font-size: 0.72rem; letter-spacing: 0;
+}
+
+.lc-row {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  margin-bottom: 9px;
+}
+.lc-row label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.lc-row label > span {
+  display: flex; align-items: baseline; gap: 4px;
+  font-size: 0.72rem; font-weight: 650; color: var(--ink-2);
+}
+.lc-row label > span em {
+  font-style: normal; font-size: 0.66rem; color: var(--muted);
+}
+.lc-row input {
+  width: 100%; min-width: 0;
+  padding: 8px 10px; font: inherit; font-size: 0.92rem;
+  color: var(--ink);
+  background: rgba(6, 17, 34, 0.55);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.lc-row input:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+.lc-row input::placeholder { color: var(--muted); opacity: 0.7; }
+
+.lc-hint { margin: 0 0 12px; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
+.lc-hint a { color: var(--teal-300, #7FE9DE); }
+
+.lc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lc-status { margin: 10px 0 0; font-size: 0.8rem; color: var(--muted); min-height: 1.2em; }
+
+/* ---- result ---- */
+.lc-badge {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.14), rgba(6, 17, 34, 0.5));
+  margin-bottom: 14px;
+}
+.lc-badge.is-empty { background: rgba(6, 17, 34, 0.5); }
+.lc-badge-k {
+  font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.lc-badge b {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 1.6rem; line-height: 1.1; color: var(--teal-300, #7FE9DE);
+}
+.lc-badge span:last-child { font-size: 0.78rem; color: var(--ink-2); }
+
+.lc-big { margin-bottom: 14px; }
+.lc-big .label {
+  display: block; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.lc-big b {
+  display: block;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: clamp(1.9rem, 4vw, 2.4rem);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.lc-big .sub { display: block; margin-top: 2px; font-size: 0.8rem; color: var(--muted); }
+
+.lc-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 14px; }
+.lc-table td {
+  padding: 7px 0; border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.lc-table td small { display: block; font-size: 0.72rem; color: var(--muted); }
+.lc-table td.n { text-align: right; font-family: var(--mono, ui-monospace, monospace); white-space: nowrap; }
+.lc-table tr.total td { border-top: 1px solid rgba(127, 233, 222, 0.35); border-bottom: 0; font-weight: 700; }
+
+.lc-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin-bottom: 16px;
+}
+.lc-metrics div {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  padding-bottom: 5px; border-bottom: 1px dotted var(--line);
+  font-size: 0.8rem;
+}
+.lc-metrics span { color: var(--muted); }
+.lc-metrics b { font-family: var(--mono, ui-monospace, monospace); }
+
+.lc-fine { margin: 12px 0 0; font-size: 0.74rem; line-height: 1.55; color: var(--muted); }
+
+#print-sheet { display: none; }
+
+@media (max-width: 900px) {
+  .lc-grid { grid-template-columns: 1fr; }
+  .lc-metrics { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .site-header, .hero, .section, .site-footer, .lc-form, .lc-result, .lc-actions { display: none !important; }
+  #print-sheet { display: block !important; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; color: #000; }
+  #print-sheet h1 { font-size: 17pt; margin: 0 0 2mm; }
+  #print-sheet .ps-meta { font-size: 8.5pt; color: #333; margin-bottom: 6mm; }
+  #print-sheet table { width: 100%; border-collapse: collapse; margin-bottom: 5mm; }
+  #print-sheet th, #print-sheet td { border-bottom: 0.5pt solid #999; padding: 1.5mm; text-align: left; font-size: 9.5pt; }
+  #print-sheet th { background: #eee; font-size: 8pt; text-transform: uppercase; }
+  #print-sheet td.n, #print-sheet th.n { text-align: right; }
+  #print-sheet tr.total td { font-weight: 700; border-top: 1pt solid #000; border-bottom: 1.5pt double #000; }
+  #print-sheet .ps-note { font-size: 8pt; color: #333; border-top: 0.5pt solid #999; padding-top: 3mm; }
+}

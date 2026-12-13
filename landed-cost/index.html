@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LTL landed cost — freight class plus duty, fees and product cost | Freight Class Lab</title>
+<meta name="description" content="Turn an LTL quote into a landed cost: density-based freight class, the carrier quote and accessorials, plus MFN and additional duty, MPF and brokerage. Print the quote or download it as CSV. Free, in the browser.">
+<link rel="canonical" href="https://ltl.starlightweblab.com/landed-cost/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0B1E3A">
+<meta name="author" content="Starlight Web Lab">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Starlight Web Lab">
+<meta property="og:title" content="LTL landed cost — freight class plus duty and fees">
+<meta property="og:description" content="Density class, the LTL quote, accessorials, duty and MPF in one landed cost per unit, printable or as CSV.">
+<meta property="og:url" content="https://ltl.starlightweblab.com/landed-cost/">
+<meta property="og:image" content="https://ltl.starlightweblab.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LTL landed cost calculator">
+<meta name="twitter:description" content="Freight class and the LTL quote, plus duty, MPF and brokerage: the landed cost of the shipment.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../freight.css?v=4">
+<link rel="stylesheet" href="landed.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="42" height="42" rx="10" fill="#0B1E3A"/>
+        <path d="M9 27h26l-4 6H13z" fill="none" stroke="#7FE9DE" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M12 27V17l8-5 8 5v10" fill="none" stroke="#EAF2FB" stroke-width="1.6"/>
+        <path d="M20 27v-6h4v6" fill="none" stroke="#7FE9DE" stroke-width="1.4"/>
+      </svg>
+      <span class="brand-text"><strong>Freight Class Lab</strong><small>by Starlight Web Lab</small></span>
+    </a>
+    <div class="header-actions">
+      <nav class="header-nav" aria-label="Tools and guides">
+        <a href="../">Calculator</a>
+        <a href="../density-table/">Density table</a>
+        <a href="../cubic-feet-calculator/">Cubic feet</a>
+        <a href="./" class="is-current" aria-current="page">Landed cost</a>
+        <a href="../guides/">Guides</a>
+        <a href="../about.html">About</a>
+      </nav>
+      <span class="pill">Free · no signup</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">LTL inbound · freight class · duty · fees</span>
+    <h1>From an LTL quote <em>to what one unit lands at.</em></h1>
+    <p class="lede">
+      A freight class tells you how the carrier will rate the pallet. It does not tell you what the pallet
+      costs once duty, the processing fee and brokerage are on it. Put the density, the quote and the duty
+      rate in one place and the number you actually need — landed cost per unit — falls out.
+    </p>
+    <p class="lede" lang="ko">
+      LTL 운임은 등급만으로 끝나지 않습니다. 관세·MPF·통관료·부대비용까지 붙은 뒤의 <b>단위당 수입원가</b>가
+      필요하죠. 화물의 밀도(등급)와 운임 견적, 관세율을 한 화면에 넣으면 그 숫자가 나옵니다.
+      인쇄용 견적서와 CSV로 내려받을 수 있고, 입력값은 브라우저를 떠나지 않습니다.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="tool">
+  <div class="wrap">
+    <div class="lc-grid">
+
+      <form class="card lc-form" id="lc-form" novalidate autocomplete="off">
+        <fieldset class="lc-group">
+          <legend><span class="n">1</span> The freight</legend>
+          <div class="lc-row">
+            <label><span>Cube <em>ft³</em></span><input id="cube" type="text" inputmode="decimal" placeholder="180"></label>
+            <label><span>Gross weight <em>lb</em></span><input id="weight" type="text" inputmode="decimal" placeholder="2400"></label>
+            <label><span>Pieces / pallets</span><input id="pieces" type="text" inputmode="numeric" placeholder="4"></label>
+          </div>
+          <p class="lc-hint">No cube yet? <a href="../cubic-feet-calculator/">Cubic feet calculator →</a> Length × width × height per handling unit, pallet included.</p>
+          <div class="lc-row">
+            <label><span>LTL quote <em>$</em></span><input id="freight" type="text" inputmode="decimal" placeholder="980"></label>
+            <label><span>Accessorials <em>$</em></span><input id="accessorials" type="text" inputmode="decimal" placeholder="0"></label>
+            <label><span>Fuel surcharge <em>%</em></span><input id="fsc" type="text" inputmode="decimal" placeholder="32"></label>
+          </div>
+          <p class="lc-hint">Liftgate, residential, inside delivery and appointment are quoted separately; add them here so the landed cost is not short.</p>
+        </fieldset>
+
+        <fieldset class="lc-group">
+          <legend><span class="n">2</span> The goods and the duty</legend>
+          <div class="lc-row">
+            <label><span>Units</span><input id="units" type="text" inputmode="numeric" placeholder="240"></label>
+            <label><span>Unit cost <em>$</em></span><input id="unit-cost" type="text" inputmode="decimal" placeholder="11.5"></label>
+            <label><span>MFN duty <em>%</em></span><input id="mfn" type="text" inputmode="decimal" placeholder="6.5"></label>
+          </div>
+          <div class="lc-row">
+            <label><span>Additional duty <em>%</em></span><input id="extra-duty" type="text" inputmode="decimal" placeholder="25"></label>
+            <label><span>Cargo insurance <em>$</em></span><input id="insurance" type="text" inputmode="decimal" placeholder="40"></label>
+            <label><span>Brokerage <em>$</em></span><input id="broker" type="text" inputmode="decimal" placeholder="175"></label>
+          </div>
+          <p class="lc-hint">Additional duty covers Section 301, Section 232 and the forced-labor rate together. The <a href="https://tariff.starlightweblab.com/">Tariff Desk</a> works out that stack by origin and HTS line.</p>
+        </fieldset>
+
+        <div class="lc-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="example-btn">Load an example</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="reset-btn">Reset</button>
+        </div>
+        <p class="lc-status" id="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="card lc-result" id="result" aria-label="Landed cost result">
+        <div class="lc-badge" id="badge">
+          <span class="lc-badge-k">Freight class</span>
+          <b id="cls">—</b>
+          <span id="band">Add cube and weight to see the density class.</span>
+        </div>
+
+        <div class="lc-big">
+          <span class="label">Landed cost / unit</span>
+          <b id="per-unit">—</b>
+          <span class="sub" id="per-unit-sub"></span>
+        </div>
+
+        <table class="lc-table"><tbody id="stack"></tbody></table>
+
+        <div class="lc-metrics" id="metrics"></div>
+
+        <div class="lc-actions">
+          <button type="button" class="btn btn-primary" id="print-btn">Print the quote</button>
+          <button type="button" class="btn btn-ghost" id="csv-btn">Download CSV</button>
+          <a class="btn btn-ghost" id="to-tariff" href="https://tariff.starlightweblab.com/" rel="noopener">Tariff Desk →</a>
+        </div>
+        <p class="lc-fine">Duty rates and the freight quote are entered by you; the class comes from the NMFC 13-band density scale. Estimate only — the carrier reweighs and CBP decides the entry.</p>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What the class changes, and what it does not</h2>
+      <p>A lower class lowers the linehaul charge. It does not change duty, the processing fee or the value of the goods.</p>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <h3>Density sets the class</h3>
+        <p>Pounds ÷ cubic feet, read on the 13-subprovision scale in force since 19 July 2025. The band you land in changes the rate per hundredweight, so a denser pallet of the same weight usually ships cheaper.</p>
+      </div>
+      <div class="principle">
+        <h3>Duty is on value, not weight</h3>
+        <p>MFN and the additional rate apply to the customs value. Making the pallet denser does nothing for duty — but reclassifying the product can change both the duty and the class at the same time, which is why both belong in one number.</p>
+      </div>
+      <div class="principle">
+        <h3>The processing fee is once per entry</h3>
+        <p>MPF is 0.3464% of the entered value with the FY2027 floor of $34.58 and cap of $670.86; an informal entry pays a flat $2.77. A truck shipment arriving from Canada or Mexico pays no Harbor Maintenance Fee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="print-sheet" aria-hidden="true"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand"><strong>Starlight Web Lab</strong> — free calculators for freight class, US import landed cost and AI-search structured data, plus PDF Local and Image Local.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../">Calculator</a>
+      <a href="../density-table/">Density table</a>
+      <a href="./">Landed cost</a>
+      <a href="https://tariff.starlightweblab.com/">Tariff Desk</a>
+      <a href="https://starlightweblab.com/">Starlight Web Lab</a>
+    </nav>
+    <p class="footer-note">Estimate only. Freight class is set by the NMFC item; duty is decided by CBP on entry.</p>
+  </div>
+</footer>
+
+<script src="../core.js?v=9" defer></script>
+<script src="landed.js?v=1" defer></script>
+</body>
+</html>
